@@ -2294,3 +2294,64 @@ export default function TerceraP21Screen() {
 
 ![Tercera pantalla desde segunda P21](/imagenesREADME/tercera_pantalla_desde_segunda.png)
 
+# Paso 22: Personalizar la cabecera del Stack
+
+En esta práctica creamos un navegador **Stack** de dos pantallas dentro de `src/app/stack/p22/` centrado en la personalización visual de la barra superior (`headerStyle`, `headerTintColor`, `headerTitleAlign` y `headerBackVisible`), además de comprobar la diferencia entre ocultar el icono visual de retroceso y el comportamiento nativo de navegación en Android.
+
+**Estructura de rutas -> `src/app/stack/p22/`**
+
+Organizamos el ejercicio en su propia carpeta para mantener separado cada apartado del temario y enlazamos `/stack/p22` desde el índice general:
+
+```text
+src/app/stack/p22/
+├── _layout.tsx
+├── index.tsx
+└── segunda.tsx
+```
+
+**Configuración de la cabecera personalizada (`_layout.tsx`)**
+
+Mediante `screenOptions` aplicamos un color de fondo personalizado (`#216c76`), texto en blanco (`#fff`), alineación centrada del título (`center`) y ocultamos la flecha visual de regreso (`headerBackVisible: false`), estableciendo mi nombre como título principal.
+
+```tsx
+export default function LayoutP22() {
+    return (
+        <Stack
+            screenOptions={{
+                headerStyle: { backgroundColor: '#216c76' },
+                headerTintColor: '#fff',
+                headerTitleAlign: 'center',
+                headerBackVisible: false,
+            }}
+        >
+            <Stack.Screen name="index" options={{ title: 'Alejandro Donate' }} />
+            <Stack.Screen name="segunda" options={{ title: 'Alejandro - Pantalla 2' }} />
+        </Stack>
+    );
+}
+```
+
+**Pantallas y comprobación del retroceso (`index.tsx` y `segunda.tsx`)**
+
+Desde `PrimeraP22Screen` navegamos hacia `SegundaP22Screen` mediante `router.push('/stack/p22/segunda')`. En la segunda vista comprobamos que, aunque desaparece el botón visual de la esquina superior izquierda, tanto el gesto lateral como el botón de atrás del sistema en Android siguen desapilando la pantalla y regresando al inicio sin problemas (además de contar con un botón explícito con `router.back()`).
+
+```tsx
+// En index.tsx:
+<Button
+    title="Ir a la segunda pantalla"
+    onPress={() => router.push('/stack/p22/segunda')}
+/>
+
+// En segunda.tsx:
+<Button title="Volver con router.back()" onPress={() => router.back()} />
+```
+
+**Resultado en el emulador**
+
+* **Primera pantalla con la cabecera personalizada (título centrado en blanco sobre fondo `#216c76` y sin flecha atrás):**
+
+![Primera pantalla cabecera personalizada P22](/imagenesREADME/pantalla_inicial_stack_personalizado.png)
+
+* **Segunda pantalla mostrando la ausencia del botón visual de retroceso en la cabecera:**
+
+![Segunda pantalla sin botón visual atrás P22](/imagenesREADME/pantalla_secundaria_stack_personalizada.png)
