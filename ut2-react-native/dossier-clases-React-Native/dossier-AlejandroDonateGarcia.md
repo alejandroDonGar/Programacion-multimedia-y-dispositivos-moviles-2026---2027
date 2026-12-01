@@ -2007,3 +2007,180 @@ Mostramos las entradas acumuladas renderizando en cada tarjeta el componente `<I
 * **Pantalla del diario con varias entradas guardadas, fecha con segundos e iconos según la emoción:**
 
 ![Diario de emociones con mensajes añadidos](/imagenesREADME/diario_de_emociones.png)
+
+# Paso 19: Insertar emoticonos en el texto
+
+En esta práctica ampliamos la funcionalidad del diario de emociones creando una nueva pantalla con una fila de iconos pulsables encima del `TextInput`. Al tocar cada icono de `@expo/vector-icons` (`Ionicons`), se concatena automáticamente su secuencia de texto correspondiente (`:-)`, `:-(` o `<3`) al final del mensaje sin perder lo que ya estaba escrito y manteniendo el campo controlado.
+
+**Nueva pantalla -> `InsertarEmoticonosScreen`**
+
+Creamos la pantalla dentro de `src/screens/InsertarEmoticonosScreen.tsx` y su ruta en `src/app/practica19.tsx` para enlazarla desde el menú principal.
+
+**Tipado y Estados**
+
+Ampliamos el tipo `Entrada` respecto a la práctica anterior incorporando el icono `heart-outline` para reconocer también el corazón (`<3`), además de mantener los estados `texto` y `lista`.
+
+```tsx
+type Entrada = {
+    id: string;
+    texto: string;
+    fecha: string;
+    icono: 'happy-outline' | 'sad-outline' | 'heart-outline' | 'chatbubble-outline';
+};
+
+const [texto, setTexto] = useState('');
+const [lista, setLista] = useState<Entrada[]>([]);
+```
+
+**Inserción de emoticonos con actualización funcional (`insertarEmoticono`)**
+
+Para añadir la secuencia al final del texto sin sobrescribir el estado anterior, utilizamos la forma funcional de `setTexto` pasando el parámetro `actual`. De este modo garantizamos que el nuevo emoticono se concatena siempre sobre el contenido más reciente del campo.
+
+```tsx
+const insertarEmoticono = (emoticono: string) => {
+    setTexto((actual) => actual + emoticono);
+};
+```
+
+**Botonera superior y campo controlado**
+
+Encima del `TextInput` colocamos un contenedor horizontal (`flexDirection: 'row'`) con componentes `Pressable` que envuelven cada icono. El campo de texto permanece vinculado al estado mediante `value={texto}` y `onChangeText={setTexto}`, actualizándose tanto al escribir manualmente como al pulsar los botones.
+
+```tsx
+<View style={styles.filaIconos}>
+    <Pressable style={styles.botonIcono} onPress={() => insertarEmoticono(' :-)')}>
+        <Ionicons name="happy-outline" size={28} color="#2e7d32" />
+    </Pressable>
+
+    <Pressable style={styles.botonIcono} onPress={() => insertarEmoticono(' :-(')}>
+        <Ionicons name="sad-outline" size={28} color="#c62828" />
+    </Pressable>
+
+    <Pressable style={styles.botonIcono} onPress={() => insertarEmoticono(' <3')}>
+        <Ionicons name="heart-outline" size={28} color="#d81b60" />
+    </Pressable>
+</View>
+
+<TextInput
+    style={styles.input}
+    placeholder="Escribe aquí o pulsa un icono arriba..."
+    value={texto}
+    onChangeText={setTexto}
+/>
+```
+
+**Personalización con los `StyleSheet`**
+
+Añadimos `filaIconos` y `botonIcono` al bloque de estilos para alinear los botones en fila y darles aspecto de tarjeta pulsable con borde redondeado, manteniendo el mismo diseño de tarjetas y listado de la práctica anterior.
+
+```tsx
+filaIconos: {
+    flexDirection: 'row',
+    gap: 12,
+},
+botonIcono: {
+    backgroundColor: 'white',
+    padding: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ccc',
+},
+```
+
+**Resultado en el emulador**
+
+* **Pantalla con la botonera de emociones encima del `TextInput` e inserción automática en el texto:**
+
+![Insertar emoticonos en el texto](/imagenesREADME/pantalla_emojis.png)
+
+# Paso 20: Primer Stack
+
+En esta práctica introducimos la navegación basada en archivos de **Expo Router** implementando un navegador de tipo **Stack** (pila de pantallas). Para no alterar el índice principal de ejercicios (`src/app/index.tsx`), organizamos la práctica dentro de su propio directorio (`src/app/stack/p20/`), permitiendo navegar desde una pantalla inicial hasta una segunda pantalla apilada encima y regresar al origen.
+
+**Estructura de rutas -> `src/app/stack/p20/`**
+
+Creamos una carpeta dedicada con el archivo de configuración del navegador y las dos pantallas del ejercicio, enlazando `/stack/p20` desde el menú general:
+
+```text
+src/app/stack/p20/
+├── _layout.tsx
+├── index.tsx
+└── detalle.tsx
+```
+
+**Configuración del navegador Stack (`_layout.tsx`)**
+
+Mediante el componente `<Stack>` de `expo-router` definimos la pila de navegación que comparten las pantallas de la carpeta y personalizamos el título visible en la cabecera superior (`options={{ title: '...' }}`) para cada ruta.
+
+```tsx
+export default function LayoutP20() {
+    return (
+        <Stack>
+            {/* Pantalla principal de esta carpeta */}
+            <Stack.Screen name="index" options={{ title: 'Inicio P20' }} />
+
+            {/* Segunda pantalla que se abrira encima */}
+            <Stack.Screen name="detalle" options={{ title: 'Detalle' }} />
+        </Stack>
+    );
+}
+```
+
+**Navegación hacia adelante con `<Link>` (`index.tsx`)**
+
+En la pantalla inicial (`InicioP20Screen`) utilizamos el componente `<Link>` apuntando a la ruta `/stack/p20/detalle` para apilar la segunda pantalla encima de la actual.
+
+```tsx
+export default function InicioP20Screen() {
+    return (
+        <View style={styles.contenedor}>
+            <Text style={styles.titulo}>Pantalla de Incio</Text>
+            <Text style={styles.subtitulo}>Pulsa el enlace para abrir otra pantalla</Text>
+            <Link href="/stack/p20/detalle" style={styles.botonEnlace}>Ir a detalle</Link>
+        </View>
+    )
+}
+```
+
+**Regreso en la pila con `router.back()` (`detalle.tsx`)**
+
+En la pantalla secundaria (`DetalleP20Screen`) incorporamos un botón que invoca `router.back()` para desapilar la vista actual y volver automáticamente a la pantalla de inicio, además de contar con la flecha nativa en la cabecera.
+
+```tsx
+export default function DetalleP20Screen() {
+    return (
+        <View style={styles.contenedor}>
+            <Text style={styles.titulo}>Detalles</Text>
+            <Text style={styles.subtitulo}>La pantalla está encima de la anterior dentro de la pila</Text>
+            <Button title="Volver atrás" onPress={() => router.back()}/>
+        </View>
+    )
+}
+```
+
+**Personalización con los `StyleSheet`**
+
+Centramos el contenido vertical y horizontalmente (`justifyContent: 'center'`, `alignItems: 'center'`) y damos apariencia de botón al componente `<Link>` mediante `botonEnlace`, aplicando `overflow: 'hidden'` para respetar los bordes redondeados.
+
+```tsx
+botonEnlace: {
+    marginTop: 10,
+    backgroundColor: '#1976d2',
+    color: 'white',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    fontWeight: 'bold',
+    overflow: 'hidden'
+}
+```
+
+**Resultado en el emulador**
+
+* **Pantalla de inicio del Stack (`Inicio P20`) con el enlace hacia detalle:**
+
+![Inicio Stack P20](/imagenesREADME/pantalla_inicio_stack.png)
+
+* **Pantalla secundaria (`Detalle`) apilada con botón de regreso:**
+
+![Detalle Stack P20](/imagenesREADME/pantalla_detalle_stack.png)
