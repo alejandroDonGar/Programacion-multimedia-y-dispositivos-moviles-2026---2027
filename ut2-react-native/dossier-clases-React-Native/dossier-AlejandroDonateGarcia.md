@@ -2184,3 +2184,113 @@ botonEnlace: {
 * **Pantalla secundaria (`Detalle`) apilada con botón de regreso:**
 
 ![Detalle Stack P20](/imagenesREADME/pantalla_detalle_stack.png)
+
+# Paso 21: Stack con tres pantallas y paso de parámetros
+
+En esta práctica ampliamos la navegación **Stack** creando una pila de tres pantallas independientes dentro de `src/app/stack/p21/`. Además de personalizar la cabecera del navegador, utilizamos la navegación imperativa con `router.push()` para pasar un parámetro (`userName`) hasta la tercera pantalla y recogerlo en destino mediante `useLocalSearchParams()`.
+
+**Estructura de rutas -> `src/app/stack/p21/`**
+
+Mantenemos intacto el ejercicio anterior en `p20/` y organizamos las nuevas pantallas en su propio directorio, enlazando `/stack/p21` desde el menú general:
+
+```text
+src/app/stack/p21/
+├── _layout.tsx
+├── index.tsx
+├── segunda.tsx
+└── tercera.tsx
+```
+
+**Configuración y estilos de cabecera (`_layout.tsx`)**
+
+En el layout del Stack registramos las tres pantallas y aplicamos `screenOptions` para personalizar el color de fondo de la barra superior (`headerStyle`), el color del texto e iconos (`headerTintColor`) y centrar el título (`headerTitleAlign`).
+
+```tsx
+export default function LayoutP21() {
+    return (
+        <Stack
+            screenOptions={{
+                headerStyle: { backgroundColor: '#1976d2' },
+                headerTintColor: '#fff',
+                headerTitleAlign: 'center',
+            }}
+        >
+            <Stack.Screen name="index" options={{ title: 'Primera Pantalla' }} />
+            <Stack.Screen name="segunda" options={{ title: 'Segunda Pantalla' }} />
+            <Stack.Screen name="tercera" options={{ title: 'Tercera Pantalla' }} />
+        </Stack>
+    );
+}
+```
+
+**Envío de parámetros desde la pantalla inicial (`index.tsx`)**
+
+Desde `PrimeraP21Screen` permitimos navegar directamente a la segunda pantalla o saltar a la tercera enviando un objeto con `pathname` y `params` mediante `router.push()`.
+
+```tsx
+const irATercera = () => {
+    router.push({
+        pathname: '/stack/p21/tercera',
+        params: { userName: 'Alejandro' },
+    });
+};
+
+// En los botones de la vista:
+<Button title="Ir a la Segunda" onPress={() => router.push('/stack/p21/segunda')} />
+<Button title="Ir a la Tercera (con nombre)" onPress={irATercera} />
+```
+
+**Navegación intermedia (`segunda.tsx`)**
+
+En `SegundaP21Screen` ofrecemos tanto la opción de regresar en la pila con `router.back()` como la posibilidad de avanzar hacia la tercera pantalla enviando un valor distinto en `userName` (`Aquilino`).
+
+```tsx
+<Button
+    title="Ir a Tercera como Invitado"
+    onPress={() =>
+        router.push({
+            pathname: '/stack/p21/tercera',
+            params: { userName: 'Aquilino' },
+        })
+    }
+/>
+<Button title="Volver atrás" onPress={() => router.back()} />
+```
+
+**Recepción del parámetro con `useLocalSearchParams()` (`tercera.tsx`)**
+
+En `TerceraP21Screen` extraemos el parámetro recibido desde la ruta tipándolo con TypeScript (`<{ userName?: string }>`) y lo mostramos en pantalla junto con un valor por defecto (`'invitado'`) en caso de no recibir ninguno.
+
+```tsx
+export default function TerceraP21Screen() {
+    const { userName } = useLocalSearchParams<{ userName?: string }>();
+
+    return (
+        <View style={styles.contenedor}>
+            <Text style={styles.titulo}>Pantalla 3</Text>
+            <Text style={styles.saludo}>Hola, {userName ?? 'invitado'}</Text>
+
+            <Button title="Volver atrás" onPress={() => router.back()} />
+        </View>
+    );
+}
+```
+
+**Resultado en el emulador**
+
+* **Primera pantalla (`Inicio`) con las opciones de navegación hacia la segunda y tercera vista:**
+
+![Primera pantalla Stack P21](/imagenesREADME/pantalla_stack_inicio_p21.png)
+
+* **Segunda pantalla intermedia con salto a la tercera y botón de retroceso:**
+
+![Segunda pantalla Stack P21](/imagenesREADME/segunda_pantalla_desde_inicio.png)
+
+* **Tercera pantalla abierta directamente desde inicio mostrando el parámetro recibido (`Alejandro`):**
+
+![Tercera pantalla desde inicio P21](/imagenesREADME/tercera_pantalla_desde_inicio.png)
+
+* **Tercera pantalla abierta desde la segunda mostrando el parámetro correspondiente (`Aquilino`):**
+
+![Tercera pantalla desde segunda P21](/imagenesREADME/tercera_pantalla_desde_segunda.png)
+
