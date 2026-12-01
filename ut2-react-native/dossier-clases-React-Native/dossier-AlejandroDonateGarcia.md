@@ -2355,3 +2355,149 @@ Desde `PrimeraP22Screen` navegamos hacia `SegundaP22Screen` mediante `router.pus
 * **Segunda pantalla mostrando la ausencia del botón visual de retroceso en la cabecera:**
 
 ![Segunda pantalla sin botón visual atrás P22](/imagenesREADME/pantalla_secundaria_stack_personalizada.png)
+
+# Paso 23: Lista de tareas con Context compartido
+
+En esta práctica desarrollamos una aplicación de gestión de tareas dividida en dos pantallas dentro de `src/app/stack/p23/` (listado principal y formulario de creación/edición). Para evitar que los datos se pierdan al navegar entre ambas vistas, implementamos un **Context** propio (`TareasContext.tsx`) que envuelve el navegador `Stack` y comparte el estado global de la lista.
+
+**Estructura de rutas -> `src/app/stack/p23/`**
+
+Creamos el archivo del proveedor de contexto junto con el layout del Stack y las dos pantallas del ejercicio, enlazando `/stack/p23` desde el menú principal:
+
+```text
+src/app/stack/p23/
+├── TareasContext.tsx
+├── _layout.tsx
+├── index.tsx
+└── formulario.tsx
+```
+
+**Creación del Context y proveedor (`TareasContext.tsx`)**
+
+Definimos la estructura de cada `Tarea` (`id`, `texto` y `completada`), el componente `TareasProvider` que contiene el `useState` compartido y el hook personalizado `useTareas()` para leer o modificar el listado desde cualquier pantalla hija.
+
+```tsx
+export type Tarea = {
+    id: number;
+    texto: string;
+    completada: boolean;
+};
+
+type TareasContexto = {
+    tareas: Tarea[];
+    setTareas: React.Dispatch<React.SetStateAction<Tarea[]>>;
+};
+
+export function TareasProvider({ children }: { children: React.ReactNode }) {
+    const [tareas, setTareas] = useState<Tarea[]>([]);
+
+    return (
+        <TareasContext.Provider value={{ tareas, setTareas }}>
+            {children}
+        </TareasContext.Provider>
+    );
+}
+```
+
+**Envolver el navegador Stack (`_layout.tsx`)**
+
+En el layout de la carpeta envolvemos `<Stack>` con `<TareasProvider>` para que tanto el listado (`index`) como el formulario (`formulario`) accedan a la misma fuente de datos.
+
+```tsx
+export default function LayoutP23() {
+    return (
+        <TareasProvider>
+            <Stack>
+                <Stack.Screen name="index" options={{ title: 'Lista de Tareas' }} />
+                <Stack.Screen name="formulario" options={{ title: 'Tarea' }} />
+            </Stack>
+        </TareasProvider>
+    );
+}
+```
+
+**Listado interactivo con `FlatList` (`index.tsx`)**
+
+En `ListaTareasScreen` mostramos las tareas almacenadas en el contexto. Cada tarjeta permite alternar el estado `completada` (cambiando el icono entre `square-outline` y `checkbox-outline` y aplicando texto tachado), abrir la pantalla de edición enviando el `id` por parámetro o eliminar la tarea mediante `.filter()`.
+
+```tsx
+const marcarCompletada = (id: number) => {
+    const nuevaLista = tareas.map((item) => {
+        if (item.id === id) {
+            return { ...item, completada: !item.completada };
+        }
+        return item;
+    });
+    setTareas(nuevaLista);
+};
+
+const eliminar = (id: number) => {
+    const nuevaLista = tareas.filter((item) => item.id !== id);
+    setTareas(nuevaLista);
+};
+```
+
+**Creación y edición en el formulario (`formulario.tsx`)**
+
+En `FormularioTareaScreen` recogemos el parámetro opcional `id` mediante `useLocalSearchParams()`. Si existe, cargamos el texto de esa tarea para editarla; si no, generamos un identificador único con `Date.now()` y añadimos la nueva tarea al principio de la lista, cerrando automáticamente la pantalla con `router.back()` tras guardar.
+
+```tsx
+const tareaEditar = tareas.find((item) => item.id === Number(id));
+const [texto, setTexto] = useState(tareaEditar ? tareaEditar.texto : '');
+
+const guardar = () => {
+    if (!texto.trim()) {
+        Alert.alert('Error', 'Escribe algo primero');
+        return;
+    }
+
+    if (tareaEditar) {
+        const nuevaLista = tareas.map((item) =>
+            item.id === tareaEditar.id ? { ...item, texto: texto.trim() } : item
+        );
+        setTareas(nuevaLista); 
+    } else {
+        const nuevaTarea = {
+            id: Date.now(),
+            texto: texto.trim(),
+            completada: false,
+        };
+        setTareas([nuevaTarea, ...tareas]);
+    }
+
+    router.back();
+};
+```
+
+**Personalización con los `StyleSheet`**
+
+Para diferenciar visualmente las tareas finalizadas, combinamos de forma condicional el estilo `tachado` en el componente `<Text>` cuando `item.completada` es verdadero:
+
+```tsx
+texto: {
+    fontSize: 16,
+    flex: 1,
+},
+tachado: {
+    textDecorationLine: 'line-through',
+    color: 'gray',
+},
+```
+
+**Resultado en el emulador**
+
+* **Pantalla inicial del listado de tareas:**
+
+![Pantalla inicial lista de tareas P23](/imagenesREADME/pantalla_formulario_tareas.png)
+
+* **Pantalla de formulario rellenando una nueva tarea:**
+
+![Rellenando formulario de tarea P23](/imagenesREADME/rellenando_el_formulario.png)
+
+* **Listado actualizado tras crear tareas nuevas:**
+
+![Lista de tareas creada P23](/imagenesREADME/lista_creada.png)
+
+* **Tarea marcada como completada (icono marcado y texto tachado):**
+
+![Tarea marcada como hecha P23](/imagenesREADME/marcada_como_hecha.png)
