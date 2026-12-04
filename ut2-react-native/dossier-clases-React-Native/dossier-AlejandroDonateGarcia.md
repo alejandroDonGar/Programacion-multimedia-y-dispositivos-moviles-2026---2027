@@ -2501,3 +2501,80 @@ tachado: {
 * **Tarea marcada como completada (icono marcado y texto tachado):**
 
 ![Tarea marcada como hecha P23](/imagenesREADME/marcada_como_hecha.png)
+
+# Paso 24: Drawer con tareas y About
+
+En esta práctica creamos un menú lateral (`Drawer`) con dos opciones: **Tareas**, que abre un `Stack` con la lista y el detalle de cada tarea, y **About**, con mi información personal. Reutilizamos el Context de la práctica 23 para compartir las tareas entre pantallas.
+
+**Estructura de rutas -> `src/app/drawer/p24/`**
+
+```text
+src/app/drawer/p24/
+├── _layout.tsx
+├── about.tsx
+└── (tareas)/
+    ├── _layout.tsx
+    ├── index.tsx
+    └── detalle.tsx
+```
+
+Los paréntesis de `(tareas)` hacen que la carpeta no aparezca en la ruta. Por eso la lista se abre en `/drawer/p24`.
+
+**Menú lateral (`_layout.tsx`)**
+
+Cada `Drawer.Screen` es una opción del menú. `TareasProvider` envuelve el `Drawer` para que la lista y el detalle usen las mismas tareas.
+
+```tsx
+<TareasProvider>
+    <Drawer>
+        <Drawer.Screen name="(tareas)" options={{ title: 'Tareas' }} />
+        <Drawer.Screen name="about" options={{ title: 'About' }} />
+    </Drawer>
+</TareasProvider>
+```
+
+**Stack dentro del Drawer (`(tareas)/_layout.tsx`)**
+
+El `Stack` abre el detalle encima de la lista. Ocultamos su cabecera porque el `Drawer` ya tiene la suya, con el botón del menú.
+
+```tsx
+return <Stack screenOptions={{ headerShown: false }}/>
+```
+
+**De la lista al detalle**
+
+Al pulsar una tarea, la lista envía su `id` como parámetro:
+
+```tsx
+router.push({
+    pathname: '/drawer/p24/detalle',
+    params: { id: id }
+});
+```
+
+El detalle recoge ese `id` y busca la tarea. Usamos `Number(id)` porque los parámetros llegan como texto.
+
+```tsx
+const { id } = useLocalSearchParams<{ id: string }>();
+const tarea = tareas.find((item) => item.id === Number(id));
+```
+
+Desde esta pantalla también se puede cambiar la tarea entre pendiente y completada.
+
+**Resultado**
+
+* **Menú lateral con las dos opciones:**
+
+![Menú lateral P24](imagenesREADME/menu_lateral.png)
+
+* **Lista de tareas:**
+
+![Lista de tareas P24](imagenesREADME/lista_tareas.png)
+
+* **Detalle de una tarea:**
+
+![Detalle de una tarea P24](imagenesREADME/detalle_tarea.png)
+
+* **Pantalla About:**
+
+![Pantalla About P24](imagenesREADME/pantalla_about.png)

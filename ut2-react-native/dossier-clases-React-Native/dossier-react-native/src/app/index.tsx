@@ -29,7 +29,7 @@ export default function Index() {
       <Link href="/stack/p21" style={styles.enlace}>Práctica 21 - Navegacion con Stack y parametros</Link>
       <Link href="/stack/p22" style={styles.enlace}>Práctica 22 - Navegacion con Stack personalizada</Link>
       <Link href="/stack/p23" style={styles.enlace}>Práctica 23 - Formulario y lista compartida</Link>
-      <Link href="/drawer/p24/tareas" style={styles.enlace}>Práctica 24 - Formulario y lista compartida</Link>
+      <Link href="/drawer/p24" style={styles.enlace}>Práctica 24 - Drawer con tareas y About</Link>
 
     </ScrollView>
   );

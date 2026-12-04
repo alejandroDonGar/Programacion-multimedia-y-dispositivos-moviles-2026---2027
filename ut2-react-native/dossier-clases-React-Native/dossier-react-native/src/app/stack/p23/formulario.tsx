@@ -22,19 +22,21 @@ export default function FormularioTareaScreen() {
     //? Guardar una nueva tarea
     const guardarTarea = () => {
         //? Comprobar que el campo está vacío. 
-        if(!texto.trim()) {
+        if (!texto.trim()) {
             Alert.alert('Error', 'Primero escribe algo porfa');
             return;
         }
 
         //? Si lo que estamos haciendo es editar la tarea, lo unico que hacemos es
         //? cambiar el texto con la variable 'tareaEditar' de antes.
-        if(tareaEditar) {
+        if (tareaEditar) {
             const nuevaLista = tareas.map((tarea) => {
                 if (tarea.id === tareaEditar.id) {
                     return { ...tarea, texto: texto.trim() };
                 }
-            })
+                return tarea; 
+            });
+            setTareas(nuevaLista);
         } else {
 
             //? Si no estamos editando y el campo esta relleno, creamos por fin la tarea nueva.
@@ -45,7 +47,7 @@ export default function FormularioTareaScreen() {
                 completada: false
             };
             setTareas([tareaNueva, ...tareas]) //? Se copian todos los elementos de 'tareaNueva' y se
-                                               //? añade como nuevo elemento al principio de la lista
+            //? añade como nuevo elemento al principio de la lista
         }
 
         //? Hacemos el 'router.back()' aqui para que al 
@@ -53,14 +55,14 @@ export default function FormularioTareaScreen() {
         router.back();
     }
     //* ----------------------- *//
-    
-    return(
+
+    return (
         <View style={styles.contenedor}>
             <Text style={styles.titulo}>
                 {tareaEditar ? 'Editar tarea' : 'Nueva tarea'}
             </Text>
-            <TextInput style={styles.input} placeholder="Escribe una tarea..." value={texto} onChangeText={setTexto}/>
-            <Button title="Guardar" onPress={guardarTarea}/>
+            <TextInput style={styles.input} placeholder="Escribe una tarea..." value={texto} onChangeText={setTexto} />
+            <Button title="Guardar" onPress={guardarTarea} />
         </View>
     )
 }
