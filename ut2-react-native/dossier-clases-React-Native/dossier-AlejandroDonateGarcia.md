@@ -21,7 +21,7 @@ Esto para que el emulador nos reconozca el movil virtual.
 
 Despues desplegamos con **npx expo start** desde la carpeta del proyecto
 
-![Hola mundo desplegado](/imagenesREADME/npx_expo_start_desplegado_en_dispositivo.png)
+![Hola mundo desplegado](imagenesREADME/npx_expo_start_desplegado_en_dispositivo.png)
 
 ## Paso 2: Contador con dos botones
 
@@ -30,11 +30,11 @@ Para el paso 2 lo que tenemos es que expandir la constante styles y hacer que el
 Tenemos que además, añadir un nuevo boton para separar las acciones de sumar y restar del contador.
 
 Este seria el codigo de **styles**:
-![Styles modificado](/imagenesREADME/codigo_styles_contador_punto2.png)
+![Styles modificado](imagenesREADME/codigo_styles_contador_punto2.png)
 
 Lo que conseguimos con esto es separar el contenedor de los bordes además de darle un mejor look, dandole un borde negro con las esquinas redondeadas.
 
-![Interfaz contador](/imagenesREADME/contador_interfaz.png)
+![Interfaz contador](imagenesREADME/contador_interfaz.png)
 
 ## Paso 3: `inicioScreen` y estilos separados
 
@@ -134,7 +134,7 @@ const contenedorInterior = StyleSheet.create({
 });
 ```
 Este codigo, tras importar las tres cajas quedaria así en el emulador:
-![Interfaz con tres cajas y flex](/imagenesREADME/interfaz_cajas_flex.png)
+![Interfaz con tres cajas y flex](imagenesREADME/interfaz_cajas_flex.png)
 
 ## Paso 5: Modificar `flex` dinámicamente
 Ahora hay que añadir a cada caja dos botones:
@@ -165,7 +165,7 @@ export default function Caja({ nombre, bg }: Props) {
 ```
 Ahora los botones permiten agrandar y reducir el tamaño de los contenedores. Estos se reparten la pantalla sin salirse de ella.
 
-![Cajas con flex flexible](/imagenesREADME/cajas_flexibles.png)
+![Cajas con flex flexible](imagenesREADME/cajas_flexibles.png)
 
 # Paso 6: Sustituir los botones
 
@@ -189,7 +189,7 @@ El codigo que tendríamos que adaptar esta en `PantallaPrincipal`.
 ```
 La pantalla del teléfono con los conetendores personalizados quedaría así:
 
-![Interfaz con los estilos heredables](/imagenesREADME/Interfaz_estilos_constante_colores.png)
+![Interfaz con los estilos heredables](imagenesREADME/Interfaz_estilos_constante_colores.png)
 
 # Paso 8: Círculos dinámicos
 Ahora lo que haremos empezar en una plantilla desde cero donde añadiremos diferentes circulos con colores variables, tambien que alternarán entre `wrap/nowrap` y `row/column`. 
@@ -328,20 +328,20 @@ const styles = StyleSheet.create({
 Así es como se veria la aplicación con las diferentes opciones seleccionadas.
 * **Circulos + `nowrap` y `row`:**
 
-![Interfaz con nowrap y row](/imagenesREADME/unwrap_row.png)
+![Interfaz con nowrap y row](imagenesREADME/unwrap_row.png)
 
 * **Circulos + `nowrap` y `column`:**
 
-![Interfaz con nowrap y column](/imagenesREADME/nowrap_column.png)
+![Interfaz con nowrap y column](imagenesREADME/nowrap_column.png)
 
 * **Circulos + `wrap` y `row`:**
   
-![Interfaz con wrap y column](/imagenesREADME/wrap_row.png)
+![Interfaz con wrap y column](imagenesREADME/wrap_row.png)
 
 
 * **Circulos + `wrap` y `column`:**
 
-![Interfaz con wrap y column](/imagenesREADME/wrap_column.png)
+![Interfaz con wrap y column](imagenesREADME/wrap_column.png)
 
 # Paso 9: Distribución, alineación e imágenes
 
@@ -902,7 +902,7 @@ export default function CalculadoraScreen() {
 }
 ```
 
-![Estructura del hook personalizado](/imagenesREADME/calculadora_hook.png)
+![Estructura del hook personalizado](imagenesREADME/calculadora_hook.png)
 
 **Comprobación del funcionamiento**
 
@@ -910,11 +910,11 @@ Tras conectar el hook, comprobamos en el emulador que la calculadora mantiene ex
 
 * **Operación en curso:**
 
-![Operación sencilla en pantalla](/imagenesREADME/operacion_sencilla.png)
+![Operación sencilla en pantalla](imagenesREADME/operacion_sencilla.png)
 
 * **Resultado tras pulsar igual:**
 
-![Resultado del cálculo](/imagenesREADME/resultado_calculo.png)
+![Resultado del cálculo](imagenesREADME/resultado_calculo.png)
 
 # Paso 12: Color aleatorio con confirmación
 
@@ -974,15 +974,15 @@ Probamos la pantalla en el emulador verificando los tres estados principales:
 
 * **Pantalla recién abierta con el fondo blanco inicial:**
 
-![Pantalla recién abierta con fondo blanco](/imagenesREADME/pantalla_recien_iniciada.png)
+![Pantalla recién abierta con fondo blanco](imagenesREADME/pantalla_recien_iniciada.png)
 
 * **Diálogo de confirmación mostrando el color aleatorio propuesto:**
 
-![Alerta de confirmación de color](/imagenesREADME/alerta_de_cambio_de_color.png)
+![Alerta de confirmación de color](imagenesREADME/alerta_de_cambio_de_color.png)
 
 * **Fondo actualizado tras pulsar en «Aceptar»:**
 
-![Pantalla con el color cambiado](/imagenesREADME/color_aleatorio.png)
+![Pantalla con el color cambiado](imagenesREADME/color_aleatorio.png)
 
 # Paso 13: Introducir color mediante diálogo modal
 
@@ -1140,11 +1140,11 @@ const styles = StyleSheet.create({
 
 * **Diálogo modal abierto introduciendo el color:**
 
-![Diálogo modal introduciendo color](/imagenesREADME/buscador_color_personalizado.png)
+![Diálogo modal introduciendo color](imagenesREADME/buscador_color_personalizado.png)
 
 * **Pantalla principal con el fondo actualizado (`teal`):**
 
-![Pantalla coloreada con teal](/imagenesREADME/lightblue_color_fondo.png)
+![Pantalla coloreada con teal](imagenesREADME/lightblue_color_fondo.png)
 
 # Paso 14: Borde activado por Switch y Formulario controlado
 
@@ -1339,23 +1339,23 @@ const styles = StyleSheet.create({
 
 * **Switch desactivado (indicador marrón y pantalla sin borde):**
 
-![Pantalla sin borde](/imagenesREADME/pantalla_sin_borde.png)
+![Pantalla sin borde](imagenesREADME/pantalla_sin_borde.png)
 
 * **Switch activado (indicador naranja y borde rojo alrededor de la pantalla):**
 
-![Pantalla con borde rojo](/imagenesREADME/pantalla_con_borde.png)
+![Pantalla con borde rojo](imagenesREADME/pantalla_con_borde.png)
 
 * **Validación de error con el campo nombre vacío:**
 
-![Alerta nombre vacío](/imagenesREADME/alerta_nombre_vacio.png)
+![Alerta nombre vacío](imagenesREADME/alerta_nombre_vacio.png)
 
 * **Validación de error al introducir texto en la edad:**
 
-![Alerta edad no válida](/imagenesREADME/alerta_edad_incorrecta.png)
+![Alerta edad no válida](imagenesREADME/alerta_edad_incorrecta.png)
 
 * **Formulario validado y resumen de datos enviados:**
 
-![Alerta datos enviados correctamente](/imagenesREADME/alert_con_datos_correctos.png)
+![Alerta datos enviados correctamente](imagenesREADME/alert_con_datos_correctos.png)
 
 # Paso 15: Completar formulario y uso de `FlatList`
 
@@ -1622,15 +1622,15 @@ const styles = StyleSheet.create({
 
 * **Pantalla inicial con el formulario vacío y la lista precargada con dos personas:**
 
-![Pantalla inicial con lista de dos personas](/imagenesREADME/pantalla_vacia_con_lista_defecto_2_personas.png)
+![Pantalla inicial con lista de dos personas](imagenesREADME/pantalla_vacia_con_lista_defecto_2_personas.png)
 
 * **Campos del formulario rellenos antes de pulsar el botón:**
 
-![Campos rellenos en el formulario](/imagenesREADME/campos_rellenos_del_formulario.png)
+![Campos rellenos en el formulario](imagenesREADME/campos_rellenos_del_formulario.png)
 
 * **Pantalla tras guardar: resumen visible y nuevo registro añadido al `FlatList`:**
 
-![Resumen final y lista actualizada](/imagenesREADME/datos_enviado_y_guardados_mostrados.png)
+![Resumen final y lista actualizada](imagenesREADME/datos_enviado_y_guardados_mostrados.png)
 
 # Paso 16: Lista de productos con `FlatList`
 
@@ -1831,11 +1831,11 @@ const styles = StyleSheet.create({
 
 * **Pantalla recién abierta con el formulario vacío y la lista inicial de productos:**
 
-![Pantalla inicial con lista de productos](/imagenesREADME/formulario_vacio_productos.png)
+![Pantalla inicial con lista de productos](imagenesREADME/formulario_vacio_productos.png)
 
 * **Pantalla tras guardar el producto (resumen visible y lista actualizada sin separadores):**
 
-![Pantalla tras guardar producto](/imagenesREADME/nuevo_producto_guardado.png)
+![Pantalla tras guardar producto](imagenesREADME/nuevo_producto_guardado.png)
 
 # Paso 17: Tarjetas para calcular el IMC (`CardPersona`)
 
@@ -1912,11 +1912,11 @@ const eliminarTarjeta = (idAEliminar: string) => {
 
 * **Pantalla recién abierta con una tarjeta inicial vacía:**
 
-![Pantalla inicial calculadora IMC](/imagenesREADME/calculadora_recien_abierta.png)
+![Pantalla inicial calculadora IMC](imagenesREADME/calculadora_recien_abierta.png)
 
 * **Pantalla con los datos introducidos y el resultado del IMC calculado:**
 
-![Pantalla con datos y resultado IMC](/imagenesREADME/calculadora_funcional_imc.png)
+![Pantalla con datos y resultado IMC](imagenesREADME/calculadora_funcional_imc.png)
 
 # Paso 18: Diario de emociones
 
@@ -2006,7 +2006,7 @@ Mostramos las entradas acumuladas renderizando en cada tarjeta el componente `<I
 
 * **Pantalla del diario con varias entradas guardadas, fecha con segundos e iconos según la emoción:**
 
-![Diario de emociones con mensajes añadidos](/imagenesREADME/diario_de_emociones.png)
+![Diario de emociones con mensajes añadidos](imagenesREADME/diario_de_emociones.png)
 
 # Paso 19: Insertar emoticonos en el texto
 
@@ -2091,7 +2091,7 @@ botonIcono: {
 
 * **Pantalla con la botonera de emociones encima del `TextInput` e inserción automática en el texto:**
 
-![Insertar emoticonos en el texto](/imagenesREADME/pantalla_emojis.png)
+![Insertar emoticonos en el texto](imagenesREADME/pantalla_emojis.png)
 
 # Paso 20: Primer Stack
 
@@ -2179,11 +2179,11 @@ botonEnlace: {
 
 * **Pantalla de inicio del Stack (`Inicio P20`) con el enlace hacia detalle:**
 
-![Inicio Stack P20](/imagenesREADME/pantalla_inicio_stack.png)
+![Inicio Stack P20](imagenesREADME/pantalla_inicio_stack.png)
 
 * **Pantalla secundaria (`Detalle`) apilada con botón de regreso:**
 
-![Detalle Stack P20](/imagenesREADME/pantalla_detalle_stack.png)
+![Detalle Stack P20](imagenesREADME/pantalla_detalle_stack.png)
 
 # Paso 21: Stack con tres pantallas y paso de parámetros
 
@@ -2280,19 +2280,19 @@ export default function TerceraP21Screen() {
 
 * **Primera pantalla (`Inicio`) con las opciones de navegación hacia la segunda y tercera vista:**
 
-![Primera pantalla Stack P21](/imagenesREADME/pantalla_stack_inicio_p21.png)
+![Primera pantalla Stack P21](imagenesREADME/pantalla_stack_inicio_p21.png)
 
 * **Segunda pantalla intermedia con salto a la tercera y botón de retroceso:**
 
-![Segunda pantalla Stack P21](/imagenesREADME/segunda_pantalla_desde_inicio.png)
+![Segunda pantalla Stack P21](imagenesREADME/segunda_pantalla_desde_inicio.png)
 
 * **Tercera pantalla abierta directamente desde inicio mostrando el parámetro recibido (`Alejandro`):**
 
-![Tercera pantalla desde inicio P21](/imagenesREADME/tercera_pantalla_desde_inicio.png)
+![Tercera pantalla desde inicio P21](imagenesREADME/tercera_pantalla_desde_inicio.png)
 
 * **Tercera pantalla abierta desde la segunda mostrando el parámetro correspondiente (`Aquilino`):**
 
-![Tercera pantalla desde segunda P21](/imagenesREADME/tercera_pantalla_desde_segunda.png)
+![Tercera pantalla desde segunda P21](imagenesREADME/tercera_pantalla_desde_segunda.png)
 
 # Paso 22: Personalizar la cabecera del Stack
 
@@ -2350,11 +2350,11 @@ Desde `PrimeraP22Screen` navegamos hacia `SegundaP22Screen` mediante `router.pus
 
 * **Primera pantalla con la cabecera personalizada (título centrado en blanco sobre fondo `#216c76` y sin flecha atrás):**
 
-![Primera pantalla cabecera personalizada P22](/imagenesREADME/pantalla_inicial_stack_personalizado.png)
+![Primera pantalla cabecera personalizada P22](imagenesREADME/pantalla_inicial_stack_personalizado.png)
 
 * **Segunda pantalla mostrando la ausencia del botón visual de retroceso en la cabecera:**
 
-![Segunda pantalla sin botón visual atrás P22](/imagenesREADME/pantalla_secundaria_stack_personalizada.png)
+![Segunda pantalla sin botón visual atrás P22](imagenesREADME/pantalla_secundaria_stack_personalizada.png)
 
 # Paso 23: Lista de tareas con Context compartido
 
@@ -2488,19 +2488,19 @@ tachado: {
 
 * **Pantalla inicial del listado de tareas:**
 
-![Pantalla inicial lista de tareas P23](/imagenesREADME/pantalla_formulario_tareas.png)
+![Pantalla inicial lista de tareas P23](imagenesREADME/pantalla_formulario_tareas.png)
 
 * **Pantalla de formulario rellenando una nueva tarea:**
 
-![Rellenando formulario de tarea P23](/imagenesREADME/rellenando_el_formulario.png)
+![Rellenando formulario de tarea P23](imagenesREADME/rellenando_el_formulario.png)
 
 * **Listado actualizado tras crear tareas nuevas:**
 
-![Lista de tareas creada P23](/imagenesREADME/lista_creada.png)
+![Lista de tareas creada P23](imagenesREADME/lista_creada.png)
 
 * **Tarea marcada como completada (icono marcado y texto tachado):**
 
-![Tarea marcada como hecha P23](/imagenesREADME/marcada_como_hecha.png)
+![Tarea marcada como hecha P23](imagenesREADME/marcada_como_hecha.png)
 
 # Paso 24: Drawer con tareas y About
 
