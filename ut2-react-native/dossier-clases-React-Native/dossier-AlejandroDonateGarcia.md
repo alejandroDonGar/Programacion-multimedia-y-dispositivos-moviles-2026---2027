@@ -3020,3 +3020,64 @@ const verHistorial = async () => {
 * **Historial de posiciones:**
 
 ![Historial de posiciones P30](imagenesREADME/historial_lista.png)
+
+# Paso 31: Contenido web y noticias
+
+En esta práctica mostramos una lista de noticias sacadas de un **RSS**. Al pulsar una, se abre su página dentro de la app con `WebView`.
+
+**Estructura de rutas -> `src/app/stack/p31/`**
+
+```text
+src/app/stack/p31/
+├── _layout.tsx
+├── index.tsx
+└── web.tsx
+```
+
+**Instalar las librerías**
+
+`react-native-webview` muestra páginas web y `fast-xml-parser` lee el RSS.
+
+```bash
+npx expo install react-native-webview fast-xml-parser
+```
+
+**Obtener las noticias (`index.tsx`)**
+
+Usamos el RSS de tecnología de El País. Un RSS es XML, no JSON, así que lo leemos como texto y `XMLParser` lo convierte en un objeto de JavaScript. Las noticias están en `rss.channel.item`.
+
+```tsx
+const respuesta = await fetch('https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada');
+const xml = await respuesta.text();
+
+const datos = new XMLParser().parse(xml);
+setNoticias(datos.rss.channel.item);
+```
+
+De cada noticia mostramos el título y el enlace en una `FlatList`.
+
+**Abrir una página web (`web.tsx`)**
+
+La lista envía la dirección como parámetro:
+
+```tsx
+const abrirWeb = (url: string) => {
+    router.push({ pathname: '/stack/p31/web', params: { url: url } });
+};
+```
+
+La pantalla la recoge y la muestra con `WebView`. Así sirve para cualquier página: las noticias y el botón «Abrir React Native».
+
+```tsx
+const { url } = useLocalSearchParams<{ url: string }>();
+
+return <WebView source={{ uri: url }} style={{ flex: 1 }} />;
+```
+
+`WebView` solo funciona en Android e iOS. En el navegador se ve la lista, pero no las páginas.
+
+**Resultado**
+
+* **Lista de noticias:**
+
+![Lista de noticias P31](imagenesREADME/noticias_lista.png)
