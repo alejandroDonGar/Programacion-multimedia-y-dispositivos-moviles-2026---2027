@@ -75,4 +75,21 @@ export const obtenerCasasDePropietario = async (id: number) => {
         id
     );
 };
+
+//* ----------------------- *//
+
+//* ----------------------- *//
+//? Borra la unión entre un propietario y una casa. Solo se toca la tercera tabla,
+//? así que el propietario y la casa siguen guardados.
+//? El 'AND' es importante: sin él se borrarían todas las casas de ese propietario.
+//
+//? 'changes' es el número de filas borradas. Si es 0, es que no estaban asociados.
+export const eliminarAsociacion = async (propietarioId: number, referencia: string) => {
+    const db = await abrirBaseDatos();
+    const resultado = await db.runAsync(
+        'DELETE FROM propietarios_casas WHERE propietario_id = ? AND casa_ref = ?',
+        propietarioId, referencia
+    );
+    return resultado.changes;
+};
 //* ----------------------- *//

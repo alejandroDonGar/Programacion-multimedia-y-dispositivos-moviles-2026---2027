@@ -3626,3 +3626,66 @@ for (const propietario of await obtenerPropietarios()) {
 * **Propietarios con sus casas:**
 
 ![Lista de propietarios P38](imagenesREADME/propietarios_lista.png)
+
+
+# Paso 39: Eliminar asociaciones
+
+En esta práctica añadimos una pestaña para eliminar la asociación entre un propietario y una casa, sin borrar ninguno de los dos.
+
+**Estructura**
+
+El único archivo nuevo es `eliminar.tsx`. En `_layout.tsx` añadimos la pestaña y en `propietarios.ts`, la función para borrar.
+
+```text
+src/
+├── db/
+│   └── propietarios.ts
+└── app/
+    └── tabs/
+        └── p38/
+            ├── _layout.tsx
+            ├── index.tsx
+            ├── casas.tsx
+            ├── asociar.tsx
+            ├── lista.tsx
+            └── eliminar.tsx
+```
+
+**Borrar la asociación (`propietarios.ts`)**
+
+Solo borramos una fila de la tabla intermedia, así que el propietario y la casa siguen guardados. El `AND` es importante: sin él se borrarían todas las casas de ese propietario.
+
+```tsx
+const resultado = await db.runAsync(
+    'DELETE FROM propietarios_casas WHERE propietario_id = ? AND casa_ref = ?',
+    propietarioId, referencia
+);
+return resultado.changes;
+```
+
+**La pestaña de eliminar (`eliminar.tsx`)**
+
+Si la asociación no existe, SQLite no da ningún error: simplemente no borra nada. Por eso miramos cuántas filas se han borrado (`changes`) para saber qué mensaje mostrar.
+
+```tsx
+const borradas = await eliminarAsociacion(Number(propietarioId), referencia.trim());
+if (borradas === 0) {
+    setMensaje('Ese propietario y esa casa no están asociados.');
+    return;
+}
+setMensaje('La asociación se ha eliminado.');
+```
+
+**Resultado**
+
+* **Antes de eliminar:**
+
+![Antes de eliminar P39](imagenesREADME/asociaciones_antes.png)
+
+* **Asociación eliminada:**
+
+![Asociación eliminada P39](imagenesREADME/asociacion_eliminada.png)
+
+* **Después de eliminar:** el propietario sigue guardado, pero ya no tiene esa casa.
+
+![Después de eliminar P39](imagenesREADME/asociaciones_despues.png)
