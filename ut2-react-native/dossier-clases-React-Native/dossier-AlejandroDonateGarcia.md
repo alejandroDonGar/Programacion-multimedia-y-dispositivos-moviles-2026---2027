@@ -2647,11 +2647,11 @@ Al girar el emulador con el menú abierto, [...].
 
 * **Pantalla Inicio en vertical:**
 
-![Menú en vertical P25](imagenesREADME/pantalla_inicio_vertial.png)
+![Pantalla Inicio en vertical P25](imagenesREADME/pantalla_inicio_vertial.png)
 
 * **Pantalla About en vertical:**
 
-![Menú en horizontal P25](imagenesREADME/pantalla_about_vertial.png)
+![Pantalla About en vertical P25](imagenesREADME/pantalla_about_vertial.png)
 
 * **Pantalla Inicio en horizontal:**
 
@@ -2660,3 +2660,86 @@ Al girar el emulador con el menú abierto, [...].
 * **Pantalla About en horizontal:**
 
 ![Pantalla About en horizontal P25](imagenesREADME/pantalla_about_horizontal.png)
+
+# Paso 26: Aplicación de mascotas
+
+En esta práctica creamos un menú lateral con dos opciones, **Gatos** y **Perros**. Cada una muestra una lista y, al pulsar una mascota, se abre su ficha.
+
+**Estructura de archivos**
+
+```text
+src/
+├── components/
+│   └── ListaMascotas.tsx
+└── app/drawer/p26/
+    ├── _layout.tsx
+    ├── index.tsx
+    ├── perros.tsx
+    └── [id].tsx
+```
+
+**Una lista para las dos pantallas (`ListaMascotas.tsx`)**
+
+El componente recibe el tipo de mascota y usa `filter` para mostrar solo las de ese tipo. Así no repetimos la misma lista en las dos pantallas.
+
+```tsx
+const lista = mascotas.filter((mascota) => mascota.tipo === tipo);
+```
+
+Cada pantalla solo indica qué tipo quiere:
+
+```tsx
+export default function GatosScreen() {
+    return <ListaMascotas tipo="gato" />;
+}
+```
+
+**Una ficha para todas las mascotas (`[id].tsx`)**
+
+Al pulsar una mascota, enviamos su `id` en la ruta:
+
+```tsx
+router.push({
+    pathname: '/drawer/p26/[id]',
+    params: { id: id }
+});
+```
+
+El archivo se llama `[id].tsx` porque esa parte de la ruta cambia: `/drawer/p26/1` abre la mascota 1 y `/drawer/p26/2` abre la 2. La ficha recoge el `id` y busca la mascota:
+
+```tsx
+const { id } = useLocalSearchParams<{ id: string }>();
+const mascota = mascotas.find((item) => item.id === Number(id));
+```
+
+**Menú lateral (`_layout.tsx`)**
+
+Reutilizamos el menú personalizado de la práctica 25 y le añadimos una foto y un icono en cada opción (`drawerIcon`). La ficha no debe salir en el menú, así que la ocultamos:
+
+```tsx
+<Drawer.Screen name="[id]" options={{ title: 'Ficha', drawerItemStyle: { display: 'none' } }} />
+```
+
+También usamos `backBehavior="history"` para que, al volver de una ficha, se abra la lista en la que estábamos.
+
+**Resultado**
+
+* **Menú lateral:**
+
+![Menú lateral P26](imagenesREADME/menu_mascotas.png)
+
+* **Lista de gatos:**
+
+![Lista de gatos P26](imagenesREADME/lista_gatos.png)
+
+* **Ficha de un gato:**
+
+![Ficha de un gato P26](imagenesREADME/ficha_gato.png)
+
+* **Lista de perros:**
+
+![Lista de perros P26](imagenesREADME/lista_perros.png)
+
+* **Ficha de un perro:**
+
+![Ficha de un perro P26](imagenesREADME/ficha_perro.png)
