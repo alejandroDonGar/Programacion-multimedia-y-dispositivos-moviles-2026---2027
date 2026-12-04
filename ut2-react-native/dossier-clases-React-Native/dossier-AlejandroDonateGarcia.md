@@ -2,6 +2,8 @@
 * **Autor:** Alejandro Donate García
 * **Curso:** 2º DAM
 
+<!-- {% raw %} -->
+
 ## 12-11-2026 Doble hora
 ### Configuracion del IDE
 
@@ -3803,3 +3805,5 @@ Después de cada intento volvemos a leer la base de datos, para ver qué se ha g
 | 38. Propietarios y casas | Falta probarla en el emulador | - | Ninguno |
 | 39. Eliminar asociaciones | Falta probarla en el emulador | - | Ninguno |
 | 40. Guardado transaccional | Falta probarla en el emulador | - | `withExclusiveTransactionAsync` no funciona en el navegador. Usé `withTransactionAsync`. |
+
+<!-- {% endraw %} -->
