@@ -3081,3 +3081,72 @@ return <WebView source={{ uri: url }} style={{ flex: 1 }} />;
 * **Lista de noticias:**
 
 ![Lista de noticias P31](imagenesREADME/noticias_lista.png)
+
+
+# Paso 32: Guardar personas
+
+En esta práctica guardamos personas en una base de datos **SQLite**. Los datos se quedan guardados aunque cerremos la app.
+
+**Estructura**
+
+```text
+dossier-react-native/
+├── metro.config.js
+└── src/
+    ├── db/
+    │   └── personas.ts
+    ├── screens/
+    │   └── GuardarPersonasScreen.tsx
+    └── app/
+        └── practica32.tsx
+```
+
+**Instalar la librería**
+
+```bash
+npx expo install expo-sqlite
+```
+
+Para que SQLite funcione también en el navegador, añadimos el archivo `metro.config.js`.
+
+**Preparar la tabla (`personas.ts`)**
+
+El código de la base de datos va en `src/db/`, separado de la pantalla. `IF NOT EXISTS` crea la tabla solo la primera vez, así que no se duplica al volver a entrar.
+
+```tsx
+const db = await SQLite.openDatabaseAsync('dossier.db');
+await db.execAsync(`
+    CREATE TABLE IF NOT EXISTS personas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nombre TEXT NOT NULL
+    );
+`);
+```
+
+**Guardar una persona (`personas.ts`)**
+
+El `?` es un hueco que SQLite rellena con el nombre. Así, lo que escribe el usuario se trata siempre como texto y nunca como una orden SQL. `lastInsertRowId` es el id de la persona que acabamos de guardar.
+
+```tsx
+const resultado = await db.runAsync('INSERT INTO personas (nombre) VALUES (?)', nombre);
+return resultado.lastInsertRowId;
+```
+
+**El formulario (`GuardarPersonasScreen.tsx`)**
+
+Al pulsar «Guardar», comprobamos que el nombre no esté vacío, lo guardamos y mostramos su id:
+
+```tsx
+const id = await guardarPersona(nombre.trim());
+setMensaje(nombre.trim() + ' se ha guardado con el id ' + id);
+```
+
+**Resultado**
+
+* **Primera persona guardada:**
+
+![Persona guardada P32](imagenesREADME/persona_guardada.png)
+
+* **Al volver a entrar en la pantalla:** la siguiente persona recibe el id 2. La tabla es la misma y la primera persona sigue guardada.
+
+![Persona al volver P32](imagenesREADME/persona_al_volver.png)
