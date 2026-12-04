@@ -2899,3 +2899,64 @@ setPokemon(await pedirDatos('pokemon/' + nombre));
 * **Búsqueda sin resultados:**
 
 ![Búsqueda sin resultados P28](imagenesREADME/pokemon_sin_resultados.png)
+
+# Paso 29: Localización del dispositivo
+
+En esta práctica creamos una pantalla con dos botones: uno pide permiso para usar la ubicación y el otro muestra la latitud y la longitud.
+
+**Estructura de archivos**
+
+```text
+src/
+├── screens/
+│   └── LocalizacionScreen.tsx
+└── app/
+    └── practica29.tsx
+```
+
+**Instalar la librería**
+
+```bash
+npx expo install expo-location
+```
+
+**Pedir el permiso**
+
+`requestForegroundPermissionsAsync` pregunta al usuario si deja usar la ubicación con la app abierta. Si acepta, el estado es `granted`. Si lo rechaza, mostramos un aviso.
+
+```tsx
+const pedirPermiso = async () => {
+    const permiso = await Location.requestForegroundPermissionsAsync();
+    if (permiso.status === 'granted') {
+        setMensaje('Permiso concedido');
+    } else {
+        setMensaje('Has rechazado el permiso. Sin él no se puede leer la ubicación.');
+    }
+};
+```
+
+**Obtener las coordenadas**
+
+`getCurrentPositionAsync` lee la posición actual. Si no hay permiso o el GPS está apagado, se ejecuta el `catch` y mostramos un error.
+
+```tsx
+const obtenerUbicacion = async () => {
+    setMensaje('Buscando ubicación...');
+    try {
+        const posicion = await Location.getCurrentPositionAsync();
+        setMensaje('Latitud: ' + posicion.coords.latitude + '\nLongitud: ' + posicion.coords.longitude);
+    } catch {
+        setMensaje('No se pudo obtener la ubicación. Revisa el permiso y el GPS.');
+    }
+};
+```
+
+**Resultado**
+
+* **Permiso concedido:**
+
+![Permiso concedido P29](imagenesREADME/ubicacion_permiso.png)
+
+* **Latitud y longitud:**
+
+![Latitud y longitud P29](imagenesREADME/ubicacion_coordenadas.png)
