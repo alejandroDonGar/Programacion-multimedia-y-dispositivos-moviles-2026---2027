@@ -2578,3 +2578,85 @@ Desde esta pantalla también se puede cambiar la tarea entre pendiente y complet
 * **Pantalla About:**
 
 ![Pantalla About P24](imagenesREADME/pantalla_about.png)
+
+# Paso 25: Personalización y orientación del Drawer
+
+En esta práctica personalizamos el menú lateral: cambiamos su ancho, sus colores y su contenido. También comprobamos qué pasa con el menú al girar el dispositivo.
+
+**Estructura de rutas -> `src/app/drawer/p25/`**
+
+```text
+src/app/drawer/p25/
+├── _layout.tsx
+├── index.tsx
+└── about.tsx
+```
+
+**Permitir el giro de pantalla (`app.json`)**
+
+La orientación estaba fijada en vertical (`portrait`). La cambiamos para que la app pueda girar:
+
+```json
+"orientation": "default",
+```
+
+**Estilos del menú (`_layout.tsx`)**
+
+Con `screenOptions` ponemos el menú a 200 de ancho y cambiamos los colores del menú y de la cabecera.
+
+```tsx
+screenOptions={{
+    drawerStyle: { width: 200, backgroundColor: '#d5ebff' },
+    drawerActiveTintColor: '#1976d2',
+    drawerInactiveTintColor: '#333',
+    headerStyle: { backgroundColor: '#1976d2' },
+    headerTintColor: '#fff',
+}}
+```
+
+**Contenido personalizado con `drawerContent`**
+
+`drawerContent` cambia el menú que viene por defecto por el nuestro. Añadimos un título y usamos `DrawerItemList` para mostrar los enlaces a las pantallas.
+
+```tsx
+function MenuPersonalizado(props: DrawerContentComponentProps) {
+    return (
+        <DrawerContentScrollView {...props}>
+            <Text style={styles.titulo}>Menú de Alejandro</Text>
+            <DrawerItemList {...props} />
+        </DrawerContentScrollView>
+    );
+}
+```
+
+**¿Qué pasa con los enlaces?**
+
+| Prueba | Resultado |
+| --- | --- |
+| Sin `drawerContent` | Sale el menú por defecto, con los enlaces y sin título. |
+| Con `drawerContent` y `DrawerItemList` | Salen el título y los enlaces. |
+| Con `drawerContent`, pero sin `DrawerItemList` | Solo sale el título. Los enlaces desaparecen. |
+
+Al usar un contenido propio, el menú solo muestra lo que ponemos nosotros. Por eso hay que añadir los enlaces con `DrawerItemList`.
+
+**¿Qué pasa al girar el emulador?**
+
+Al girar el emulador con el menú abierto, [...].
+
+**Resultado**
+
+* **Pantalla Inicio en vertical:**
+
+![Menú en vertical P25](imagenesREADME/pantalla_inicio_vertial.png)
+
+* **Pantalla About en vertical:**
+
+![Menú en horizontal P25](imagenesREADME/pantalla_about_vertial.png)
+
+* **Pantalla Inicio en horizontal:**
+
+![Pantalla Inicio en horizontal P25](imagenesREADME/pantalla_inicio_hotizontal.png)
+
+* **Pantalla About en horizontal:**
+
+![Pantalla About en horizontal P25](imagenesREADME/pantalla_about_horizontal.png)
