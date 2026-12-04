@@ -3689,3 +3689,70 @@ setMensaje('La asociación se ha eliminado.');
 * **Después de eliminar:** el propietario sigue guardado, pero ya no tiene esa casa.
 
 ![Después de eliminar P39](imagenesREADME/asociaciones_despues.png)
+
+
+# Paso 40: Guardado transaccional
+
+En esta práctica guardamos varias casas en una sola **transacción**: o se guardan todas, o no se guarda ninguna.
+
+**Estructura**
+
+```text
+src/
+├── db/
+│   └── propietarios.ts
+├── screens/
+│   └── TransaccionScreen.tsx
+└── app/
+    └── practica40.tsx
+```
+
+Usamos la tabla `casas` de la práctica 38.
+
+**Guardar en una transacción (`propietarios.ts`)**
+
+`saveAtOnce` recorre las casas y las guarda una a una dentro de la transacción. Si falla una, SQLite deshace también las que ya había guardado.
+
+```tsx
+export const saveAtOnce = async (casas: Casa[]) => {
+    const db = await abrirBaseDatos();
+    await db.withTransactionAsync(async () => {
+        for (const casa of casas) {
+            await db.runAsync(
+                'INSERT INTO casas (referencia_catastral, direccion) VALUES (?, ?)',
+                casa.referencia_catastral, casa.direccion
+            );
+        }
+    });
+};
+```
+
+Usamos `withTransactionAsync` porque `withExclusiveTransactionAsync` no funciona en el navegador.
+
+**Los dos casos de prueba (`TransaccionScreen.tsx`)**
+
+En el caso correcto, las dos casas son distintas. En el caso con error, la segunda repite la referencia de la primera, y eso no está permitido.
+
+```tsx
+const casasCorrectas: Casa[] = [
+    { referencia_catastral: 'T1', direccion: 'Calle Luna 1' },
+    { referencia_catastral: 'T2', direccion: 'Calle Luna 2' },
+];
+
+const casasConError: Casa[] = [
+    { referencia_catastral: 'T3', direccion: 'Calle Luna 3' },
+    { referencia_catastral: 'T3', direccion: 'Calle Luna 4' },
+];
+```
+
+Después de cada intento volvemos a leer la base de datos, para ver qué se ha guardado de verdad.
+
+**Resultado**
+
+* **Caso con error:** la primera casa (T3) era correcta, pero tampoco se guarda.
+
+![Transacción con error P40](imagenesREADME/transaccion_error.png)
+
+* **Caso correcto:** se guardan las dos casas.
+
+![Transacción correcta P40](imagenesREADME/transaccion_correcta.png)

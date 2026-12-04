@@ -93,3 +93,27 @@ export const eliminarAsociacion = async (propietarioId: number, referencia: stri
     return resultado.changes;
 };
 //* ----------------------- *//
+
+//* ----------------------- *//
+//? Devuelve todas las casas guardadas
+export const obtenerCasas = async () => {
+    const db = await abrirBaseDatos();
+    return await db.getAllAsync<Casa>('SELECT * FROM casas ORDER BY referencia_catastral');
+};
+
+//? Guarda varias casas en una sola transacción: o se guardan todas, o no se guarda ninguna.
+//? Si falla una, SQLite deshace también las que ya había guardado antes en el 'for'.
+//
+//? Se usa 'withTransactionAsync' porque 'withExclusiveTransactionAsync' no funciona en el navegador.
+export const saveAtOnce = async (casas: Casa[]) => {
+    const db = await abrirBaseDatos();
+    await db.withTransactionAsync(async () => {
+        for (const casa of casas) {
+            await db.runAsync(
+                'INSERT INTO casas (referencia_catastral, direccion) VALUES (?, ?)',
+                casa.referencia_catastral, casa.direccion
+            );
+        }
+    });
+};
+//* ----------------------- *//
