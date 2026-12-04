@@ -38,6 +38,8 @@ export default function Index() {
       <Link href="/practica30" style={styles.enlace}>Práctica 30 - Historial de ubicaciones</Link>
       <Link href="/stack/p31" style={styles.enlace}>Práctica 31 - Web y noticias</Link>
       <Link href="/practica32" style={styles.enlace}>Práctica 32 - Guardar personas</Link>
+      <Link href="/practica33" style={styles.enlace}>Práctica 33 - Recuperar personas</Link>
+      <Link href="/tabs/p34" style={styles.enlace}>Práctica 34 - Tienda de productos</Link>
     </ScrollView>
   );
 }

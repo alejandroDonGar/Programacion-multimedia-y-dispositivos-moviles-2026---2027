@@ -3150,3 +3150,177 @@ setMensaje(nombre.trim() + ' se ha guardado con el id ' + id);
 * **Al volver a entrar en la pantalla:** la siguiente persona recibe el id 2. La tabla es la misma y la primera persona sigue guardada.
 
 ![Persona al volver P32](imagenesREADME/persona_al_volver.png)
+
+
+# Paso 33: Recuperar personas
+
+En esta práctica ampliamos la anterior: además de guardar personas, las leemos de la base de datos y las mostramos en una lista.
+
+**Estructura**
+
+```text
+src/
+├── db/
+│   └── personas.ts
+├── screens/
+│   └── ListaPersonasScreen.tsx
+└── app/
+    └── practica33.tsx
+```
+
+Usamos la misma tabla que en la práctica 32, así que aparecen también las personas que guardamos allí.
+
+**Leer las personas (`personas.ts`)**
+
+`getAllAsync` ejecuta el `SELECT` y devuelve una lista con todas las personas. `<Persona>` le dice a TypeScript qué datos trae cada una.
+
+```tsx
+export type Persona = { id: number; nombre: string };
+
+export const obtenerPersonas = async () => {
+    const db = await abrirBaseDatos();
+    return await db.getAllAsync<Persona>('SELECT id, nombre FROM personas ORDER BY id');
+};
+```
+
+**Actualizar la lista (`ListaPersonasScreen.tsx`)**
+
+`actualizarLista` lee la base de datos y guarda el resultado en el estado. La llamamos dentro de un `useEffect`, para que la lista se cargue al entrar en la pantalla.
+
+```tsx
+const actualizarLista = async () => {
+    try {
+        setPersonas(await obtenerPersonas());
+    } catch {
+        setMensaje('No se pudieron leer las personas.');
+    }
+};
+
+useEffect(() => {
+    actualizarLista();
+}, []);
+```
+
+También la llamamos después de guardar, porque la lista no cambia sola:
+
+```tsx
+await guardarPersona(nombre.trim());
+setMensaje('');
+setNombre('');
+await actualizarLista();
+```
+
+**Mostrar las personas**
+
+Las mostramos en una `FlatList`, con el id como `keyExtractor`:
+
+```tsx
+<FlatList
+    data={personas}
+    keyExtractor={(item) => item.id.toString()}
+    ListEmptyComponent={<Text>Todavía no hay personas guardadas.</Text>}
+    renderItem={({ item }) => (
+        <Text style={styles.persona}>{item.id} - {item.nombre}</Text>
+    )}
+/>
+```
+
+**Resultado**
+
+* **Al entrar en la pantalla:** aparecen las personas guardadas en la práctica 32.
+
+![Lista de personas P33](imagenesREADME/personas_lista.png)
+
+* **Después de guardar a Pedro:** la lista se actualiza sin recargar la página.
+
+![Lista actualizada P33](imagenesREADME/personas_lista_actualizada.png)
+
+
+# Paso 34: Tienda de productos
+
+En esta práctica creamos una tienda con dos pestañas: en una añadimos productos y en la otra los consultamos con filtros. Los productos se guardan en **SQLite**.
+
+**Estructura**
+
+```text
+src/
+├── db/
+│   └── productos.ts
+└── app/
+    └── tabs/
+        └── p34/
+            ├── _layout.tsx
+            ├── index.tsx
+            └── lista.tsx
+```
+
+**La tabla de productos (`productos.ts`)**
+
+Usamos la misma base de datos que en las prácticas anteriores, pero con otra tabla. SQLite no tiene `true` y `false`, así que en `descontinuado` guardamos 1 o 0.
+
+```sql
+CREATE TABLE IF NOT EXISTS productos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    precio REAL NOT NULL,
+    stock INTEGER NOT NULL DEFAULT 0,
+    descontinuado INTEGER NOT NULL DEFAULT 0
+);
+```
+
+**Añadir productos (`index.tsx`)**
+
+Un `TextInput` siempre da texto, así que convertimos el precio y el stock en números antes de guardarlos. También cambiamos la coma del precio por un punto, porque JavaScript la necesita así.
+
+```tsx
+const precioNumero = Number(precio.replace(',', '.'));
+const stockNumero = parseInt(stock);
+```
+
+Si falta algún dato o no es correcto, mostramos un mensaje y no guardamos nada.
+
+**Buscar con filtros (`productos.ts`)**
+
+Los filtros van como parámetros en los `?`. `LIKE` con un `%` a cada lado busca el texto en cualquier parte del nombre.
+
+```tsx
+const orden = ordenar ? 'nombre COLLATE NOCASE ASC' : 'id';
+
+return await db.getAllAsync<Producto>(
+    `SELECT * FROM productos WHERE nombre LIKE ? AND precio >= ? AND precio <= ? ORDER BY ${orden}`,
+    '%' + texto + '%', minimo, maximo
+);
+```
+
+El orden no puede ir en un `?`, porque es el nombre de una columna. No es peligroso, ya que solo puede ser uno de esos dos textos y el usuario no los escribe.
+
+**Actualizar la lista (`lista.tsx`)**
+
+La búsqueda está en un `useEffect` que se repite cada vez que cambia un filtro. Las pestañas no se cierran al cambiar de una a otra, así que usamos `useIsFocused` para buscar también al volver a la lista. Así aparecen los productos recién añadidos.
+
+```tsx
+const abierta = useIsFocused();
+
+useEffect(() => {
+    // ...
+    if (abierta) cargarProductos();
+}, [texto, minimo, maximo, ordenar, abierta]);
+```
+
+**Resultado**
+
+* **Añadir un producto:**
+
+![Añadir producto P34](imagenesREADME/tienda_añadir.png)
+
+* **Lista de productos:**
+
+![Lista de productos P34](imagenesREADME/tienda_lista.png)
+
+* **Lista ordenada por nombre:**
+
+![Lista ordenada P34](imagenesREADME/tienda_ordenada.png)
+
+* **Lista filtrada por nombre y precio:**
+
+![Lista filtrada P34](imagenesREADME/tienda_filtros.png)

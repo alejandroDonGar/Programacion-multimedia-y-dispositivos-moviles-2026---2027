@@ -27,3 +27,16 @@ export const guardarPersona = async (nombre: string) => {
     return resultado.lastInsertRowId;
 };
 //* ----------------------- *//
+
+//* ----------------------- *//
+//? Cómo es cada persona que devuelve la base de datos
+export type Persona = { id: number; nombre: string };
+
+//? Devuelve todas las personas guardadas, ordenadas por id.
+//? 'getAllAsync' ejecuta el SELECT y devuelve una lista. '<Persona>' le dice a TypeScript
+//? qué datos trae cada elemento de esa lista.
+export const obtenerPersonas = async () => {
+    const db = await abrirBaseDatos();
+    return await db.getAllAsync<Persona>('SELECT id, nombre FROM personas ORDER BY id');
+};
+//* ----------------------- *//

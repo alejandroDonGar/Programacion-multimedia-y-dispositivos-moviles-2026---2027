@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, StyleSheet, Text, TextInput, View } from 'react-native';
-import { guardarPersona } from '../app/db/personas';
+import { guardarPersona } from '@/db/personas';
 
 export default function GuardarPersonasScreen() {
     const [nombre, setNombre] = useState('');
