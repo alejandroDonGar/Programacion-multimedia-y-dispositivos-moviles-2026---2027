@@ -3477,3 +3477,152 @@ En la lista, si el producto no tiene categoría, mostramos «ninguna»:
 * **El producto guardado con su categoría:**
 
 ![Producto con categoría P36](imagenesREADME/productos_categorias.png)
+
+
+# Paso 37: Mostrar las categorías
+
+En esta práctica añadimos a la tienda una pestaña de resumen. Muestra todas las categorías y, debajo de cada una, sus productos.
+
+**Estructura**
+
+El único archivo nuevo es `resumen.tsx`. En `_layout.tsx` añadimos la pestaña.
+
+```text
+src/app/tabs/p34/
+├── _layout.tsx
+├── index.tsx
+├── lista.tsx
+├── categorias.tsx
+└── resumen.tsx
+```
+
+**Cargar los datos (`resumen.tsx`)**
+
+Reutilizamos las funciones de `productos.ts`. A `buscarProductos` le pasamos los filtros vacíos para que devuelva todos los productos, ordenados por nombre.
+
+```tsx
+setCategorias(await obtenerCategorias());
+setProductos(await buscarProductos('', 0, 999999, true));
+```
+
+Los datos se cargan cada vez que se abre la pestaña, así que aparecen también los productos recién añadidos.
+
+**Mostrar cada categoría con sus productos**
+
+La `FlatList` recorre las categorías. Dentro de cada una, `filter` se queda solo con sus productos y `map` los muestra uno debajo de otro.
+
+```tsx
+<View style={styles.categoria}>
+    <Text style={styles.nombre}>{item.nombre}</Text>
+    {productos
+        .filter((producto) => producto.categoria === item.nombre)
+        .map((producto) => (
+            <Text key={producto.id}>{producto.nombre} - {producto.precio} €</Text>
+        ))}
+</View>
+```
+
+**Resultado**
+
+* **Categorías con sus productos:**
+
+![Categorías con sus productos P37](imagenesREADME/categorias_productos.png)
+
+
+# Paso 38: Propietarios y casas
+
+En esta práctica guardamos propietarios y casas en **SQLite** y los asociamos. Es una relación **N:M**: un propietario puede tener varias casas y una casa puede tener varios propietarios.
+
+**Estructura**
+
+```text
+src/
+├── db/
+│   └── propietarios.ts
+└── app/
+    └── tabs/
+        └── p38/
+            ├── _layout.tsx
+            ├── index.tsx
+            ├── casas.tsx
+            ├── asociar.tsx
+            └── lista.tsx
+```
+
+Hay cuatro pestañas: añadir propietarios, añadir casas, asociarlos y ver la lista.
+
+**Las tablas (`propietarios.ts`)**
+
+Además de las tablas `propietarios` y `casas`, necesitamos una **tabla intermedia**. Cada fila une a un propietario con una casa.
+
+```sql
+CREATE TABLE IF NOT EXISTS propietarios_casas (
+    propietario_id INTEGER NOT NULL,
+    casa_ref TEXT NOT NULL,
+    PRIMARY KEY (propietario_id, casa_ref),
+    FOREIGN KEY (propietario_id) REFERENCES propietarios(id),
+    FOREIGN KEY (casa_ref) REFERENCES casas(referencia_catastral)
+);
+```
+
+* `PRIMARY KEY` con las dos columnas impide guardar dos veces la misma asociación.
+* `FOREIGN KEY` impide asociar un propietario o una casa que no existen.
+
+**Asociar una casa a un propietario (`asociar.tsx`)**
+
+Escribimos el id del propietario y la referencia de la casa. La base de datos comprueba que existan los dos. Si falta alguno, da un error, no guarda nada y mostramos un mensaje.
+
+```tsx
+try {
+    await asociarCasa(Number(propietarioId), referencia.trim());
+    setMensaje('La casa ' + referencia.trim() + ' se ha asociado al propietario ' + propietarioId);
+    setPropietarioId('');
+    setReferencia('');
+} catch {
+    setMensaje('No se pudo asociar. Comprueba que existan los dos y que no estén ya asociados.');
+}
+```
+
+**Obtener las casas de un propietario (`propietarios.ts`)**
+
+El `JOIN` une cada casa con sus filas de la tabla intermedia, y el `WHERE` se queda solo con las de ese propietario.
+
+```sql
+SELECT casas.*
+FROM casas
+JOIN propietarios_casas ON propietarios_casas.casa_ref = casas.referencia_catastral
+WHERE propietarios_casas.propietario_id = ?
+```
+
+**Mostrar la lista (`lista.tsx`)**
+
+Recorremos los propietarios uno a uno, buscamos las casas de cada uno y lo mostramos todo en una `FlatList`.
+
+```tsx
+for (const propietario of await obtenerPropietarios()) {
+    const casas = await obtenerCasasDePropietario(propietario.id);
+    lista.push({ ...propietario, casas: casas });
+}
+```
+
+**Resultado**
+
+* **Propietario guardado:**
+
+![Propietario guardado P38](imagenesREADME/propietario_guardado.png)
+
+* **Casa guardada:**
+
+![Casa guardada P38](imagenesREADME/casa_guardada.png)
+
+* **Casa asociada a un propietario:**
+
+![Casa asociada P38](imagenesREADME/casa_asociada.png)
+
+* **Al asociar un propietario que no existe:** sale un mensaje y no se guarda.
+
+![Error al asociar P38](imagenesREADME/asociacion_error.png)
+
+* **Propietarios con sus casas:**
+
+![Lista de propietarios P38](imagenesREADME/propietarios_lista.png)

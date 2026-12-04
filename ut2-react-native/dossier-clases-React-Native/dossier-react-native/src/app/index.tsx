@@ -43,6 +43,7 @@ export default function Index() {
       <Link href="/tabs/p34/categorias" style={styles.enlace}>Práctica 35 - Crear categorías</Link>
       <Link href="/tabs/p34" style={styles.enlace}>Práctica 36 - Asignar categorías</Link>
       <Link href="/tabs/p34/resumen" style={styles.enlace}>Práctica 37 - Mostrar las categorías</Link>
+      <Link href="/tabs/p38" style={styles.enlace}>Práctica 38 - Propietarios y casas</Link>
     </ScrollView>
   );
 }

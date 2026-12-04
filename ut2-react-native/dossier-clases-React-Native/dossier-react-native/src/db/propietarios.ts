@@ -1,0 +1,78 @@
+import * as SQLite from 'expo-sqlite';
+
+export type Propietario = { id: number; nombre: string };
+export type Casa = { referencia_catastral: string; direccion: string };
+
+//* ----------------------- *//
+//? Abre la misma base de datos de siempre y prepara tres tablas.
+//? Un propietario puede tener varias casas, y una casa puede tener varios propietarios.
+//? Por eso hace falta la tercera tabla: cada fila une a un propietario con una casa.
+//
+//? 'PRIMARY KEY (propietario_id, casa_ref)' impide guardar dos veces la misma unión.
+//? 'FOREIGN KEY' impide unir a un propietario o una casa que no existen.
+const abrirBaseDatos = async () => {
+    const db = await SQLite.openDatabaseAsync('dossier.db');
+    await db.execAsync(`
+        PRAGMA foreign_keys = ON;
+        CREATE TABLE IF NOT EXISTS propietarios (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nombre TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS casas (
+            referencia_catastral TEXT PRIMARY KEY,
+            direccion TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS propietarios_casas (
+            propietario_id INTEGER NOT NULL,
+            casa_ref TEXT NOT NULL,
+            PRIMARY KEY (propietario_id, casa_ref),
+            FOREIGN KEY (propietario_id) REFERENCES propietarios(id),
+            FOREIGN KEY (casa_ref) REFERENCES casas(referencia_catastral)
+        );
+    `);
+    return db;
+};
+//* ----------------------- *//
+
+//* ----------------------- *//
+//? Guardar en cada una de las tablas
+
+//? Devuelve el id del propietario, porque hace falta para asociarle una casa
+export const guardarPropietario = async (nombre: string) => {
+    const db = await abrirBaseDatos();
+    const resultado = await db.runAsync('INSERT INTO propietarios (nombre) VALUES (?)', nombre);
+    return resultado.lastInsertRowId;
+};
+
+export const guardarCasa = async (referencia: string, direccion: string) => {
+    const db = await abrirBaseDatos();
+    await db.runAsync('INSERT INTO casas (referencia_catastral, direccion) VALUES (?, ?)', referencia, direccion);
+};
+
+export const asociarCasa = async (propietarioId: number, referencia: string) => {
+    const db = await abrirBaseDatos();
+    await db.runAsync('INSERT INTO propietarios_casas (propietario_id, casa_ref) VALUES (?, ?)', propietarioId, referencia);
+};
+//* ----------------------- *//
+
+//* ----------------------- *//
+//? Leer los datos
+
+export const obtenerPropietarios = async () => {
+    const db = await abrirBaseDatos();
+    return await db.getAllAsync<Propietario>('SELECT id, nombre FROM propietarios ORDER BY id');
+};
+
+//? Las casas de un propietario. El 'JOIN' une cada casa con sus filas de la tercera tabla,
+//? y el 'WHERE' se queda solo con las de ese propietario.
+export const obtenerCasasDePropietario = async (id: number) => {
+    const db = await abrirBaseDatos();
+    return await db.getAllAsync<Casa>(
+        `SELECT casas.*
+         FROM casas
+         JOIN propietarios_casas ON propietarios_casas.casa_ref = casas.referencia_catastral
+         WHERE propietarios_casas.propietario_id = ?`,
+        id
+    );
+};
+//* ----------------------- *//
