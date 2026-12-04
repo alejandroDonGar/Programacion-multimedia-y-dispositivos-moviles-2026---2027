@@ -13,7 +13,9 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <AnimatedSplashOverlay />
-        <Stack />
+        <Stack>
+          <Stack.Screen name="stack/p22" options={{ headerShown: false }} />
+        </Stack>
       </ThemeProvider>
     </GestureHandlerRootView>
   );

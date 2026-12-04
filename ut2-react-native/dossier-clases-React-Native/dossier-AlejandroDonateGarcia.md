@@ -3756,3 +3756,50 @@ Después de cada intento volvemos a leer la base de datos, para ver qué se ha g
 * **Caso correcto:** se guardan las dos casas.
 
 ![Transacción correcta P40](imagenesREADME/transaccion_correcta.png)
+
+
+# Estado de las prácticas y problemas encontrados
+
+| Práctica | Estado | Necesita | Problemas encontrados y solución |
+| --- | --- | --- | --- |
+| 1. Hola mundo | Terminada | - | Ninguno |
+| 2. Contador | Terminada | - | Ninguno |
+| 3. Estilos separados | Terminada | - | Usa la misma pantalla que la práctica 2. |
+| 4. Tres cajas | Terminada | - | Ninguno |
+| 5. Flex dinámico | Terminada | - | Ninguno |
+| 6. Botones táctiles | Terminada | - | Seguía usando los botones normales. Creé `CajaTactil` con `TouchableHighlight` y `TouchableOpacity`. |
+| 7. Estilos personalizados | Terminada | - | Ninguno |
+| 8. Círculos dinámicos | Terminada | - | Ninguno |
+| 9. Alineación e imágenes | Terminada | Internet | Ninguno |
+| 9.1. Imagen aleatoria | Terminada | - | Ninguno |
+| 10. Calculadora | Terminada | - | No encadena operaciones: 2+3+4 da 7. Hay que pulsar `=` entre ellas, y `C` para empezar otra cuenta. |
+| 11. Hook de la calculadora | Terminada | - | Lo mismo que la práctica 10, porque usa la misma lógica. |
+| 12. Color aleatorio | Terminada | Emulador | En Chrome no sale la alerta y no se puede cambiar el color. Hay que probarla en el emulador. |
+| 13. Introducir color | Terminada | - | En Chrome no se ven las alertas. |
+| 14. Borde y formulario | Terminada | - | Los comentarios con `//` salían escritos en la pantalla. Dentro del `return` hay que usar `{/* */}`. |
+| 15. Formulario y FlatList | Terminada | - | La sobrescribí al hacer la práctica 16. La recuperé de un commit anterior. |
+| 16. Lista de productos | Terminada | - | El precio no acepta coma, hay que escribirlo con punto. |
+| 17. Calculadora de IMC | Terminada | - | Ninguno |
+| 18. Diario de emociones | Terminada | - | En Chrome no se ven las alertas. |
+| 19. Diario con emoticonos | Terminada | - | Me la salté y la hice después de la 20. |
+| 20. Primer Stack | Terminada | - | Ninguno |
+| 21. Stack con parámetros | Terminada | - | Ninguno |
+| 22. Cabecera del Stack | Terminada | - | Salían dos cabeceras. Oculté la general con `headerShown: false`. |
+| 23. Tareas con Context | Terminada | - | Al editar no se guardaban los cambios. Faltaban `return tarea` y `setTareas`. |
+| 24. Drawer con tareas | Terminada | - | La ruta daba error porque la carpeta se llamaba `tareas` en vez de `(tareas)`. Le cambié el nombre. |
+| 25. Drawer personalizado | Falta comprobar el giro en el emulador | - | Ninguno |
+| 26. Mascotas | Terminada | Internet | Ninguno |
+| 27. Tabs con Stack | Terminada | - | La ruta nueva salía como «is not assignable» porque Expo estaba parado. Lo arranqué y se actualizaron las rutas. |
+| 28. Pokémon | Terminada | Internet | Ninguno |
+| 29. Localización | Falta probarla en el emulador | Permiso de ubicación | Ninguno |
+| 30. Historial de ubicaciones | Falta probarla en el emulador | Permiso de ubicación | Ninguno |
+| 31. Web y noticias | Falta probar las páginas en el emulador | Internet | Daba error porque `index.tsx` estaba vacío. Además, `WebView` no funciona en el navegador, solo en el móvil. |
+| 32. Guardar personas | Falta probarla en el emulador | - | SQLite necesita `metro.config.js` para funcionar en el navegador. También creé la carpeta `db` dentro de `app` y la moví a `src`. |
+| 33. Recuperar personas | Falta probarla en el emulador | - | Ninguno |
+| 34. Tienda de productos | Falta probarla en el emulador | - | Ninguno |
+| 35. Crear categorías | Falta probarla en el emulador | - | Ninguno |
+| 36. Asignar categorías | Falta probarla en el emulador | - | La tabla `productos` ya existía sin categoría. Añadí la columna con `ALTER TABLE` para no perder los datos. |
+| 37. Mostrar las categorías | Falta probarla en el emulador | - | Ninguno |
+| 38. Propietarios y casas | Falta probarla en el emulador | - | Ninguno |
+| 39. Eliminar asociaciones | Falta probarla en el emulador | - | Ninguno |
+| 40. Guardado transaccional | Falta probarla en el emulador | - | `withExclusiveTransactionAsync` no funciona en el navegador. Usé `withTransactionAsync`. |
