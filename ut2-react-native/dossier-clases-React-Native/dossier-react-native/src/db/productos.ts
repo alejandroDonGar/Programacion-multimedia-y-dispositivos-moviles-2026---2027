@@ -8,14 +8,17 @@ export type Producto = {
     precio: number;
     stock: number;
     descontinuado: number;
+    categoria: string | null; //? null si el producto no tiene categoría
 };
 
 //* ----------------------- *//
-//? Abre la misma base de datos que las personas, pero con otra tabla.
+//? Abre la misma base de datos que las personas, pero con otras tablas.
 //? REAL es un número con decimales e INTEGER un número entero.
+//? 'foreign_keys = ON' hace que SQLite compruebe las relaciones entre tablas.
 const abrirTienda = async () => {
     const db = await SQLite.openDatabaseAsync('dossier.db');
     await db.execAsync(`
+        PRAGMA foreign_keys = ON;
         CREATE TABLE IF NOT EXISTS productos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             nombre TEXT NOT NULL,
@@ -28,17 +31,26 @@ const abrirTienda = async () => {
             nombre TEXT NOT NULL UNIQUE
         );
     `);
+
+    //? La tabla productos ya existía sin categoría. Para no perder los productos guardados,
+    //? se mira qué columnas tiene y, si falta 'categoria_id', se añade. Solo ocurre una vez.
+    //? 'REFERENCES' hace que solo se pueda guardar el id de una categoría que exista.
+    const columnas = await db.getAllAsync<{ name: string }>('PRAGMA table_info(productos)');
+    if (!columnas.some((columna) => columna.name === 'categoria_id')) {
+        await db.execAsync('ALTER TABLE productos ADD COLUMN categoria_id INTEGER REFERENCES categorias(id)');
+    }
     return db;
 };
 //* ----------------------- *//
 
 //* ----------------------- *//
-//? Guarda un producto. Hay cuatro '?' y se rellenan en el mismo orden en que van los datos.
-export const guardarProducto = async (nombre: string, precio: number, stock: number, descontinuado: boolean) => {
+//? Guarda un producto. Hay cinco '?' y se rellenan en el mismo orden en que van los datos.
+//? De la categoría solo se guarda su id. Es null si no se ha elegido ninguna.
+export const guardarProducto = async (nombre: string, precio: number, stock: number, descontinuado: boolean, categoriaId: number | null) => {
     const db = await abrirTienda();
     await db.runAsync(
-        'INSERT INTO productos (nombre, precio, stock, descontinuado) VALUES (?, ?, ?, ?)',
-        nombre, precio, stock, descontinuado ? 1 : 0
+        'INSERT INTO productos (nombre, precio, stock, descontinuado, categoria_id) VALUES (?, ?, ?, ?, ?)',
+        nombre, precio, stock, descontinuado ? 1 : 0, categoriaId
     );
 };
 //* ----------------------- *//
@@ -53,10 +65,17 @@ export const buscarProductos = async (texto: string, minimo: number, maximo: num
     //? El orden no puede ir en un '?', porque es el nombre de una columna y no un dato.
     //? No es peligroso: solo puede ser uno de estos dos textos, y el usuario no los escribe.
     //? 'COLLATE NOCASE' hace que no importen las mayúsculas al ordenar.
-    const orden = ordenar ? 'nombre COLLATE NOCASE ASC' : 'id';
+    const orden = ordenar ? 'productos.nombre COLLATE NOCASE ASC' : 'productos.id';
 
+    //? 'LEFT JOIN' une cada producto con su categoría para poder mostrar el nombre.
+    //? Con 'LEFT' salen también los productos que no tienen categoría.
+    //? Las dos tablas tienen 'id' y 'nombre', por eso se escribe delante de qué tabla son.
     return await db.getAllAsync<Producto>(
-        `SELECT * FROM productos WHERE nombre LIKE ? AND precio >= ? AND precio <= ? ORDER BY ${orden}`,
+        `SELECT productos.*, categorias.nombre AS categoria
+         FROM productos
+         LEFT JOIN categorias ON categorias.id = productos.categoria_id
+         WHERE productos.nombre LIKE ? AND precio >= ? AND precio <= ?
+         ORDER BY ${orden}`,
         '%' + texto + '%', minimo, maximo
     );
 };

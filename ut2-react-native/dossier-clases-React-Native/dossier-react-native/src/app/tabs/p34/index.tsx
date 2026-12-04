@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Button, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import { guardarProducto } from '@/db/productos';
+import { useEffect, useState } from 'react';
+import { Button, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { useIsFocused } from 'expo-router';
+import { Categoria, guardarProducto, obtenerCategorias } from '@/db/productos';
 
 export default function AnadirProducto() {
     const [nombre, setNombre] = useState('');
@@ -8,6 +9,25 @@ export default function AnadirProducto() {
     const [stock, setStock] = useState('');
     const [descontinuado, setDescontinuado] = useState(false);
     const [mensaje, setMensaje] = useState('');
+    const [categorias, setCategorias] = useState<Categoria[]>([]);
+    //? El id de la categoría elegida. Es null mientras no se elija ninguna.
+    const [categoriaId, setCategoriaId] = useState<number | null>(null);
+    const abierta = useIsFocused();
+
+    //* ------------------------ *//
+    //? Cargar las categorías al abrir la pestaña.
+    //? Así aparecen también las que se acaban de crear en la pestaña «Categorías».
+    useEffect(() => {
+        const cargarCategorias = async () => {
+            try {
+                setCategorias(await obtenerCategorias());
+            } catch {
+                setMensaje('No se pudieron leer las categorías.');
+            }
+        };
+        if (abierta) cargarCategorias();
+    }, [abierta]);
+    //* ------------------------ *//
 
     //* ------------------------ *//
     //? Comprobar los datos y guardar el producto
@@ -25,13 +45,14 @@ export default function AnadirProducto() {
         }
 
         try {
-            await guardarProducto(nombre.trim(), precioNumero, stockNumero, descontinuado);
+            await guardarProducto(nombre.trim(), precioNumero, stockNumero, descontinuado, categoriaId);
             setMensaje(nombre.trim() + ' se ha guardado.');
             //? Se vacía el formulario para poder escribir otro producto
             setNombre('');
             setPrecio('');
             setStock('');
             setDescontinuado(false);
+            setCategoriaId(null);
         } catch {
             setMensaje('No se pudo guardar el producto.');
         }
@@ -47,6 +68,21 @@ export default function AnadirProducto() {
                 <Text>Descontinuado</Text>
                 <Switch value={descontinuado} onValueChange={setDescontinuado} />
             </View>
+
+            {/* Un botón por cada categoría. El de la elegida sale en azul. */}
+            <Text>Categoría</Text>
+            <View style={styles.fila}>
+                {categorias.map((categoria) => (
+                    <Pressable
+                        key={categoria.id}
+                        style={[styles.categoria, categoria.id === categoriaId && styles.elegida]}
+                        onPress={() => setCategoriaId(categoria.id)}
+                    >
+                        <Text>{categoria.nombre}</Text>
+                    </Pressable>
+                ))}
+            </View>
+
             <Button title="Guardar" onPress={guardar} />
             <Text>{mensaje}</Text>
         </View>
@@ -69,6 +105,16 @@ const styles = StyleSheet.create({
     fila: {
         flexDirection: 'row',
         alignItems: 'center',
+        flexWrap: 'wrap', //? Si no caben en una línea, pasan a la siguiente
         gap: 10,
+    },
+    categoria: {
+        backgroundColor: 'white',
+        borderWidth: 1,
+        borderColor: '#ccc',
+        padding: 10,
+    },
+    elegida: {
+        backgroundColor: '#90caf9',
     },
 });

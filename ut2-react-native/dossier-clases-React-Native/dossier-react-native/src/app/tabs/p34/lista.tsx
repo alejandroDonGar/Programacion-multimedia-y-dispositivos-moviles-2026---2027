@@ -54,6 +54,7 @@ export default function ListaProductos() {
                     <View style={styles.producto}>
                         <Text style={styles.nombre}>{item.nombre}</Text>
                         <Text>{item.precio} € - Stock: {item.stock}</Text>
+                        <Text>Categoría: {item.categoria ?? 'ninguna'}</Text>
                         {item.descontinuado === 1 && <Text>Descontinuado</Text>}
                     </View>
                 )}

@@ -3396,3 +3396,84 @@ try {
 * **Al repetir una categoría:** sale un mensaje y no se guarda.
 
 ![Categoría repetida P35](imagenesREADME/categorias_repetidas.png)
+
+
+# Paso 36: Asignar categorías a productos
+
+En esta práctica ampliamos el formulario de la tienda para elegir la categoría de cada producto. Es una relación **1:N**: una categoría puede tener muchos productos, pero cada producto tiene una sola categoría.
+
+**Estructura**
+
+No creamos archivos nuevos. Modificamos estos tres:
+
+```text
+src/
+├── db/
+│   └── productos.ts
+└── app/
+    └── tabs/
+        └── p34/
+            ├── index.tsx
+            └── lista.tsx
+```
+
+**Añadir la categoría a la tabla (`productos.ts`)**
+
+La tabla `productos` ya existía, así que le añadimos la columna `categoria_id` sin borrar los productos guardados. Antes miramos qué columnas tiene, para añadirla solo una vez.
+
+```tsx
+const columnas = await db.getAllAsync<{ name: string }>('PRAGMA table_info(productos)');
+if (!columnas.some((columna) => columna.name === 'categoria_id')) {
+    await db.execAsync('ALTER TABLE productos ADD COLUMN categoria_id INTEGER REFERENCES categorias(id)');
+}
+```
+
+`REFERENCES` y `PRAGMA foreign_keys = ON` hacen que solo se pueda guardar el id de una categoría que exista.
+
+**Elegir la categoría (`index.tsx`)**
+
+Mostramos un botón por cada categoría guardada. Al pulsar uno, guardamos su id en el estado y el botón sale en azul.
+
+```tsx
+{categorias.map((categoria) => (
+    <Pressable
+        key={categoria.id}
+        style={[styles.categoria, categoria.id === categoriaId && styles.elegida]}
+        onPress={() => setCategoriaId(categoria.id)}
+    >
+        <Text>{categoria.nombre}</Text>
+    </Pressable>
+))}
+```
+
+Al guardar el producto, enviamos también ese id:
+
+```tsx
+await guardarProducto(nombre.trim(), precioNumero, stockNumero, descontinuado, categoriaId);
+```
+
+**Mostrar la categoría (`productos.ts` y `lista.tsx`)**
+
+En el producto solo está guardado el id, así que usamos `LEFT JOIN` para obtener el nombre de la categoría. Con `LEFT` salen también los productos que no tienen ninguna.
+
+```sql
+SELECT productos.*, categorias.nombre AS categoria
+FROM productos
+LEFT JOIN categorias ON categorias.id = productos.categoria_id
+```
+
+En la lista, si el producto no tiene categoría, mostramos «ninguna»:
+
+```tsx
+<Text>Categoría: {item.categoria ?? 'ninguna'}</Text>
+```
+
+**Resultado**
+
+* **Elegir la categoría al crear un producto:**
+
+![Elegir categoría P36](imagenesREADME/producto_categoria.png)
+
+* **El producto guardado con su categoría:**
+
+![Producto con categoría P36](imagenesREADME/productos_categorias.png)
