@@ -30,7 +30,11 @@ export const guardarPersona = async (nombre: string) => {
 
 //* ----------------------- *//
 //? Cómo es cada persona que devuelve la base de datos
-export type Persona = { id: number; nombre: string };
+export type Persona = { 
+    id: number; 
+    nombre: 
+    string 
+};
 
 //? Devuelve todas las personas guardadas, ordenadas por id.
 //? 'getAllAsync' ejecuta el SELECT y devuelve una lista. '<Persona>' le dice a TypeScript

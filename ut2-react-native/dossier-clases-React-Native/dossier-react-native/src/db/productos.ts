@@ -83,7 +83,10 @@ export const buscarProductos = async (texto: string, minimo: number, maximo: num
 
 //* ----------------------- *//
 //? Cómo es cada categoría que devuelve la base de datos
-export type Categoria = { id: number; nombre: string };
+export type Categoria = { 
+    id: number; 
+    nombre: string 
+};
 
 //? Guarda una categoría. La columna 'nombre' es UNIQUE: no puede haber dos iguales.
 //? Si se repite, SQLite da un error y no guarda nada.

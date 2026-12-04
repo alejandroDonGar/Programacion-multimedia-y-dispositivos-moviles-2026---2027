@@ -1,7 +1,14 @@
 import * as SQLite from 'expo-sqlite';
 
-export type Propietario = { id: number; nombre: string };
-export type Casa = { referencia_catastral: string; direccion: string };
+export type Propietario = { 
+    id: number; 
+    nombre: string 
+};
+export type Casa = { 
+    referencia_catastral: 
+    string; direccion: 
+    string 
+};
 
 //* ----------------------- *//
 //? Abre la misma base de datos de siempre y prepara tres tablas.
