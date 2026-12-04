@@ -2802,3 +2802,100 @@ Si abrimos el detalle, cambiamos a Perfil y volvemos a Inicio, el detalle sigue 
 * **Detalle dentro de Inicio:**
 
 ![Detalle dentro de Inicio P27](imagenesREADME/tab_detalle.png)
+
+# Paso 28: Aplicación Pokémon
+
+En esta práctica mostramos una lista de Pokémon con datos de **PokeAPI**. Al pulsar uno, se abre una pantalla con su imagen, peso, tipos y sprites.
+
+**Estructura de archivos**
+
+```text
+src/
+├── api/
+│   └── pokemon.ts
+└── app/stack/p28/
+    ├── _layout.tsx
+    ├── index.tsx
+    └── [nombre].tsx
+```
+
+**Pedir los datos (`pokemon.ts`)**
+
+Las dos pantallas usan la misma función y solo cambia el final de la ruta. Si el servidor responde con un error, `respuesta.ok` es `false` y lanzamos un error.
+
+```ts
+export async function pedirDatos(ruta: string) {
+    const respuesta = await fetch('https://pokeapi.co/api/v2/' + ruta);
+    if (!respuesta.ok) {
+        throw new Error('No se pudieron obtener los datos');
+    }
+    return respuesta.json();
+}
+```
+
+**Cargar la lista al abrir la pantalla (`index.tsx`)**
+
+`useEffect` pide los datos al abrir la pantalla. El `[]` del final hace que solo se pidan una vez.
+
+```tsx
+useEffect(() => {
+    const cargarLista = async () => {
+        try {
+            const datos = await pedirDatos('pokemon?limit=151');
+            setPokemons(datos.results);
+        } catch {
+            setError(true);
+        }
+        setCargando(false);
+    };
+    cargarLista();
+}, []);
+```
+
+**Estados de la pantalla**
+
+| Estado | Qué se muestra |
+| --- | --- |
+| Cargando | Un círculo de carga (`ActivityIndicator`) |
+| Error de conexión | El texto «Error de conexión» |
+| Sin resultados | El texto «No hay resultados» |
+| Datos cargados | La lista de Pokémon |
+
+La carga y el error se comprueban antes de mostrar la lista:
+
+```tsx
+if (cargando) return <ActivityIndicator size="large" style={styles.centro} />;
+if (error) return <Text style={styles.centro}>Error de conexión</Text>;
+```
+
+Si la búsqueda no encuentra nada, la `FlatList` muestra el texto de `ListEmptyComponent`:
+
+```tsx
+ListEmptyComponent={<Text>No hay resultados</Text>}
+```
+
+**Detalle de un Pokémon (`[nombre].tsx`)**
+
+La lista envía el nombre en la ruta, por ejemplo `/stack/p28/pikachu`. El detalle lo recoge y pide los datos de ese Pokémon:
+
+```tsx
+const { nombre } = useLocalSearchParams<{ nombre: string }>();
+```
+
+```tsx
+setPokemon(await pedirDatos('pokemon/' + nombre));
+```
+
+**Resultado**
+
+* **Lista de Pokémon:**
+
+![Lista de Pokémon P28](imagenesREADME/pokemon_lista.png)
+
+* **Detalle de un Pokémon:**
+
+![Detalle de un Pokémon P28](imagenesREADME/pokemon_detalle.png)
+
+* **Búsqueda sin resultados:**
+
+![Búsqueda sin resultados P28](imagenesREADME/pokemon_sin_resultados.png)

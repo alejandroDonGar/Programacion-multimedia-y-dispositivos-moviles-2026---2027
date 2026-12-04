@@ -33,6 +33,7 @@ export default function Index() {
       <Link href="/drawer/p25" style={styles.enlace}>Práctica 25 - Drawer personalizado</Link>
       <Link href="/drawer/p26" style={styles.enlace}>Práctica 26 - Mascotas</Link>
       <Link href="/tabs/p27" style={styles.enlace}>Práctica 27 - Tabs con Stack</Link>
+      <Link href="/stack/p28" style={styles.enlace}>Práctica 28 - Pokémon</Link>
     </ScrollView>
   );
 }
