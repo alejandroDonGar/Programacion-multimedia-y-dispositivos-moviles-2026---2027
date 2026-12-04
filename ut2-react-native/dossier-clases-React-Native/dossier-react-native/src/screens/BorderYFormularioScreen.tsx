@@ -72,8 +72,7 @@ export default function BordeYFormularioScreen() {
 
     return (
         <ScrollView contentContainerStyle={[styles.contenedor, bordeActivo && styles.conBordeRojo]}>
-            //* -------------------------- *//
-            //? Boton del borde
+            {/* Boton del borde */}
 
             <View style={styles.caja}>
                 <Text style={styles.titulo}>1. Control de borde</Text>
@@ -87,10 +86,7 @@ export default function BordeYFormularioScreen() {
                     />
                 </View>
             </View>
-            //* -------------------------- *//
-
-            //* -------------------------- *//
-            //? Caja del formulario
+            {/* Caja del formulario */}
 
             <View style={styles.caja}>
                 <Text style={styles.titulo}>2. Formulario de persona</Text>
@@ -130,7 +126,6 @@ export default function BordeYFormularioScreen() {
                 </View>
                 <Button title="Enviar datos" onPress={enviarFormulario} />
             </View>
-            //* -------------------------- *//
         </ScrollView>
     );
 }
