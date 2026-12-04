@@ -3324,3 +3324,75 @@ useEffect(() => {
 * **Lista filtrada por nombre y precio:**
 
 ![Lista filtrada P34](imagenesREADME/tienda_filtros.png)
+
+
+# Paso 35: Crear categorías
+
+En esta práctica ampliamos la tienda de la práctica 34 con una pestaña para crear categorías. Se guardan en **SQLite**, en una tabla nueva.
+
+**Estructura**
+
+```text
+src/
+├── db/
+│   └── productos.ts
+└── app/
+    └── tabs/
+        └── p34/
+            ├── _layout.tsx
+            ├── index.tsx
+            ├── lista.tsx
+            └── categorias.tsx
+```
+
+El único archivo nuevo es `categorias.tsx`. En `_layout.tsx` añadimos la pestaña y en `productos.ts`, la tabla y sus funciones.
+
+**La tabla de categorías (`productos.ts`)**
+
+`UNIQUE` impide que haya dos categorías con el mismo nombre.
+
+```sql
+CREATE TABLE IF NOT EXISTS categorias (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL UNIQUE
+);
+```
+
+**Guardar y recuperar categorías (`productos.ts`)**
+
+```tsx
+export const guardarCategoria = async (nombre: string) => {
+    const db = await abrirTienda();
+    await db.runAsync('INSERT INTO categorias (nombre) VALUES (?)', nombre);
+};
+
+export const obtenerCategorias = async () => {
+    const db = await abrirTienda();
+    return await db.getAllAsync<Categoria>('SELECT id, nombre FROM categorias ORDER BY id');
+};
+```
+
+**La pestaña de categorías (`categorias.tsx`)**
+
+Después de guardar, volvemos a leer la base de datos para actualizar la lista. Si la categoría está repetida, SQLite da un error y mostramos un mensaje.
+
+```tsx
+try {
+    await guardarCategoria(nombre.trim());
+    setMensaje(nombre.trim() + ' se ha guardado.');
+    setNombre('');
+    await actualizarLista();
+} catch {
+    setMensaje('No se pudo guardar. Comprueba que la categoría no exista ya.');
+}
+```
+
+**Resultado**
+
+* **Categorías guardadas:**
+
+![Lista de categorías P35](imagenesREADME/categorias_lista.png)
+
+* **Al repetir una categoría:** sale un mensaje y no se guarda.
+
+![Categoría repetida P35](imagenesREADME/categorias_repetidas.png)

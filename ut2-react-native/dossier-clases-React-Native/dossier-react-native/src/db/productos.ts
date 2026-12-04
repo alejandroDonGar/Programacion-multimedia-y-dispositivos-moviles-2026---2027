@@ -23,6 +23,10 @@ const abrirTienda = async () => {
             stock INTEGER NOT NULL DEFAULT 0,
             descontinuado INTEGER NOT NULL DEFAULT 0
         );
+        CREATE TABLE IF NOT EXISTS categorias (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nombre TEXT NOT NULL UNIQUE
+        );
     `);
     return db;
 };
@@ -55,5 +59,23 @@ export const buscarProductos = async (texto: string, minimo: number, maximo: num
         `SELECT * FROM productos WHERE nombre LIKE ? AND precio >= ? AND precio <= ? ORDER BY ${orden}`,
         '%' + texto + '%', minimo, maximo
     );
+};
+//* ----------------------- *//
+
+//* ----------------------- *//
+//? Cómo es cada categoría que devuelve la base de datos
+export type Categoria = { id: number; nombre: string };
+
+//? Guarda una categoría. La columna 'nombre' es UNIQUE: no puede haber dos iguales.
+//? Si se repite, SQLite da un error y no guarda nada.
+export const guardarCategoria = async (nombre: string) => {
+    const db = await abrirTienda();
+    await db.runAsync('INSERT INTO categorias (nombre) VALUES (?)', nombre);
+};
+
+//? Devuelve todas las categorías guardadas
+export const obtenerCategorias = async () => {
+    const db = await abrirTienda();
+    return await db.getAllAsync<Categoria>('SELECT id, nombre FROM categorias ORDER BY id');
 };
 //* ----------------------- *//

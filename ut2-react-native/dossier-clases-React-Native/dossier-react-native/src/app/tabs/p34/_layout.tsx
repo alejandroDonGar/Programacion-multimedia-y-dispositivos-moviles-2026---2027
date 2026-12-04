@@ -8,6 +8,7 @@ export default function LayoutP34() {
         <Tabs>
             <Tabs.Screen name="index" options={{ title: 'Añadir', tabBarIcon: () => <Ionicons name="add-circle-outline" size={24} color="gray" /> }} />
             <Tabs.Screen name="lista" options={{ title: 'Productos', tabBarIcon: () => <Ionicons name="list-outline" size={24} color="gray" /> }} />
+            <Tabs.Screen name="categorias" options={{ title: 'Categorías', tabBarIcon: () => <Ionicons name="pricetag-outline" size={24} color="gray" /> }} />
         </Tabs>
     );
     //* ------------------------ *//

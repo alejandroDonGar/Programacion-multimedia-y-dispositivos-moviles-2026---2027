@@ -40,6 +40,7 @@ export default function Index() {
       <Link href="/practica32" style={styles.enlace}>Práctica 32 - Guardar personas</Link>
       <Link href="/practica33" style={styles.enlace}>Práctica 33 - Recuperar personas</Link>
       <Link href="/tabs/p34" style={styles.enlace}>Práctica 34 - Tienda de productos</Link>
+      <Link href="/tabs/p34/categorias" style={styles.enlace}>Práctica 35 - Crear categorías</Link>
     </ScrollView>
   );
 }
