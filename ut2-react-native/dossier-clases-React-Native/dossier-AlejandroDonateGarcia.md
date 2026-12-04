@@ -2743,3 +2743,62 @@ También usamos `backBehavior="history"` para que, al volver de una ficha, se ab
 * **Ficha de un perro:**
 
 ![Ficha de un perro P26](imagenesREADME/ficha_perro.png)
+
+# Paso 27: Tabs combinadas con Stack
+
+En esta práctica creamos dos pestañas, **Inicio** y **Perfil**. Dentro de Inicio hay un `Stack` que permite abrir una pantalla de detalle y volver.
+
+**Estructura de rutas -> `src/app/tabs/p27/`**
+
+```text
+src/app/tabs/p27/
+├── _layout.tsx
+├── perfil.tsx
+└── (inicio)/
+    ├── _layout.tsx
+    ├── index.tsx
+    └── detalle.tsx
+```
+
+**Pestañas (`_layout.tsx`)**
+
+Cada `Tabs.Screen` es una pestaña. Con `focused` sabemos si está abierta: si lo está, mostramos el icono relleno, y si no, solo el borde.
+
+```tsx
+<Tabs.Screen name="perfil" options={{
+    title: 'Perfil',
+    tabBarIcon: ({ focused }) => <Ionicons name={focused ? 'person' : 'person-outline'} size={24} color="gray" />
+}}/>
+```
+
+**Stack dentro de una pestaña (`(inicio)/_layout.tsx`)**
+
+El `Stack` está dentro de la pestaña Inicio. Ocultamos su cabecera porque `Tabs` ya tiene la suya.
+
+```tsx
+return <Stack screenOptions={{ headerShown: false }} />;
+```
+
+**Abrir el detalle y volver**
+
+El botón de Inicio abre el detalle con `router.push()`, y el botón «Volver» lo cierra con `router.back()`:
+
+```tsx
+<Button title="Ver detalle" onPress={() => router.push('/tabs/p27/detalle')} />
+```
+
+```tsx
+<Button title="Volver" onPress={() => router.back()} />
+```
+
+Si abrimos el detalle, cambiamos a Perfil y volvemos a Inicio, el detalle sigue abierto. Cada pestaña guarda su propia navegación.
+
+**Resultado**
+
+* **Pestaña Inicio:**
+
+![Pestaña Inicio P27](imagenesREADME/tab_inicio.png)
+
+* **Detalle dentro de Inicio:**
+
+![Detalle dentro de Inicio P27](imagenesREADME/tab_detalle.png)
