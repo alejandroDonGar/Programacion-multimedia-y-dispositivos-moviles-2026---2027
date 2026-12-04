@@ -35,6 +35,7 @@ export default function Index() {
       <Link href="/tabs/p27" style={styles.enlace}>Práctica 27 - Tabs con Stack</Link>
       <Link href="/stack/p28" style={styles.enlace}>Práctica 28 - Pokémon</Link>
       <Link href="/practica29" style={styles.enlace}>Práctica 29 - Localización</Link>
+      <Link href="/practica30" style={styles.enlace}>Práctica 30 - Historial de ubicaciones</Link>
     </ScrollView>
   );
 }

@@ -2960,3 +2960,63 @@ const obtenerUbicacion = async () => {
 * **Latitud y longitud:**
 
 ![Latitud y longitud P29](imagenesREADME/ubicacion_coordenadas.png)
+
+# Paso 30: Historial de ubicaciones
+
+En esta práctica ampliamos la 29: ahora cada ubicación se guarda en el dispositivo con **AsyncStorage**. Con el botón «Historial» vemos todas las posiciones guardadas.
+
+**Estructura de archivos**
+
+```text
+src/
+├── screens/
+│   └── HistoriaUbicacionesScreen.tsx
+└── app/
+    └── practica30.tsx
+```
+
+**Instalar la librería**
+
+```bash
+npx expo install @react-native-async-storage/async-storage
+```
+
+**Leer las posiciones guardadas**
+
+AsyncStorage solo guarda texto. Con `JSON.parse` convertimos ese texto en una lista. Si todavía no hay nada guardado, devolvemos una lista vacía.
+
+```tsx
+const leerPosiciones = async (): Promise<Posicion[]> => {
+    const texto = await AsyncStorage.getItem('posiciones');
+    return texto ? JSON.parse(texto) : [];
+};
+```
+
+**Guardar una posición nueva**
+
+De cada posición guardamos la latitud, la longitud y el `timestamp`, que es la fecha y la hora en milisegundos. Antes de guardar, leemos las posiciones antiguas y añadimos la nueva. Si guardáramos solo la nueva, perderíamos el historial.
+
+```tsx
+const posiciones = await leerPosiciones();
+await AsyncStorage.setItem('posiciones', JSON.stringify([...posiciones, nueva]));
+```
+
+**Mostrar el historial**
+
+El botón «Historial» lee las posiciones y las muestra en una `FlatList`:
+
+```tsx
+const verHistorial = async () => {
+    setHistorial(await leerPosiciones());
+};
+```
+
+**Resultado**
+
+* **Posición guardada:**
+
+![Posición guardada P30](imagenesREADME/historial_guardada.png)
+
+* **Historial de posiciones:**
+
+![Historial de posiciones P30](imagenesREADME/historial_lista.png)
